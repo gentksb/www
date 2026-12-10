@@ -3,7 +3,12 @@ import { PROFILE } from "@/data/about"
 import { LINKS_DATA } from "@/data/links"
 import { SOCIALS } from "@/data/socials"
 import { PRODUCTS } from "@/data/products"
-import { KINDS, KIND_ORDER, getActivities } from "@/data/activities"
+import {
+  KINDS,
+  KIND_ORDER,
+  getActivities,
+  periodLabel
+} from "@/data/activities"
 
 export const GET: APIRoute = async ({ site }) => {
   const activities = await getActivities()
@@ -15,7 +20,7 @@ export const GET: APIRoute = async ({ site }) => {
       .map((a) => {
         const title = a.url ? `[${a.title}](${abs(a.url)})` : a.title
         const extra = [a.note, a.status].filter(Boolean).join(" / ")
-        return `- ${a.year}: ${title}${extra ? `: ${extra}` : ""}`
+        return `- ${periodLabel(a.kind, a.year)}: ${title}${extra ? `: ${extra}` : ""}`
       })
     if (kind === "dev") {
       items.unshift(

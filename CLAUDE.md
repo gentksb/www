@@ -80,7 +80,7 @@ src/content/portfolio/
 - `activities.ts` — 活動区分の定義と、コンテンツ・プロダクトを統合した活動一覧（`getActivities()`）。トップページのヒートマップ、`/activities/`、`/llms.txt` が共通で使う
 - `about.ts` — PROFILE（概要文・JSON-LD 用の情報）, SKILLS, INTERESTS
 - `links.ts` — リンクグループ（型: `LinkGroup[]`）
-- `races.json` — `pnpm cx:sync` が生成するレース結果（DNS を除く）。`getActivities()` が競技の活動として取り込み、全日本選手権の行は同年の `category: "achievement"` 記事へリンクする
+- `races.json` — `pnpm cx:sync` が生成するレース結果（DNS を除く）。`getActivities()` が競技の活動として取り込み、年はシーズン（9月から翌年3月、開始年で表す）単位で集計し、全日本選手権の行は同シーズンの `category: "achievement"` 記事へリンクする
 - `products.ts` — コンテンツページを持たないプロダクト。`since`（公開年）を設定すると年表に集計される
 - `socials.ts` — SNS リンク
 
