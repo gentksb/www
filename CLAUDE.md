@@ -34,10 +34,11 @@ pnpm textlint src/content/   # 日本語テキスト検証（jtf-style）
 
 ### ルーティング
 
-- `/` → `src/pages/index.astro` — トップページ（全セクションを1ページに統合）
+- `/` → `src/pages/index.astro` — トップページ（概要・活動年表ヒートマップ・区分別一覧を1ページに統合）
 - `/:slug/` → `src/pages/[slug].astro` — portfolio 詳細ページ（動的ルート）
 - `/activities/` → `src/pages/activities.astro` — 全アクティビティ一覧（テーブル形式）
 - `/rss.xml` → `src/pages/rss.xml.ts` — RSS フィード
+- `/llms.txt` → `src/pages/llms.txt.ts` — AI エージェント向けのプロフィールと活動一覧（Markdown）
 
 `trailingSlash: "always"` が設定されているため、URL末尾に `/` が必要。
 
@@ -61,8 +62,9 @@ src/content/portfolio/
 | `title` | string | 必須 |
 | `date` | Date | 必須 |
 | `draft` | boolean | `true` = ビルドから除外 |
-| `tags` | string[] | `New` タグでトップページ Latest Activity に表示 |
-| `category` | `"doujin"` \| `"writing"` \| `"achievement"` \| `"product"` | セクション振り分け |
+| `tags` | string[] | 表示用。`category` 未設定で `Doujin` を含むと同人の活動として集計 |
+| `category` | `"doujin"` \| `"writing"` \| `"achievement"` \| `"product"` | 活動区分（同人誌・執筆・競技・開発）の振り分け |
+| `outlet` | string | 執筆の掲載先 |
 | `availability` | `"available"` \| `"soldout"` \| `"upcoming"` \| `"digital-only"` | 購入ボタン表示制御 |
 | `purchase` | `PurchaseLink[]` | `{ label, url }` の配列。`availability: "soldout"` でボタン無効化 |
 
@@ -72,19 +74,20 @@ src/content/portfolio/
 
 コンテンツ以外のサイトデータは `src/data/` で TypeScript ファイルとして管理:
 
-- `about.ts` — SKILLS, INTERESTS, WRITING_WORKS, LATEST_ACTIVITIES
+- `activities.ts` — 活動区分の定義と、コンテンツ・プロダクトを統合した活動一覧（`getActivities()`）。トップページのヒートマップ、`/activities/`、`/llms.txt` が共通で使う
+- `about.ts` — PROFILE（概要文・JSON-LD 用の情報）, SKILLS, INTERESTS
 - `links.ts` — リンクグループ（型: `LinkGroup[]`）
-- `products.ts` — プロダクト情報
+- `products.ts` — コンテンツページを持たないプロダクト。`since`（公開年）を設定すると年表に集計される
 - `socials.ts` — SNS リンク
 
 ### コンポーネント構成
 
-- `src/components/sections/` — トップページの各セクション（About, Publications など）
-- `src/components/cards/` — コンテンツ一覧用カード（WorkCard, WritingRow など）
+- `src/components/site/` — 全ページ共通のヘッダー・フッター（`Layout.astro` が読み込む）
+- `src/components/home/` — トップページの各セクション（Intro, ActivityHeatmap, KindSection, ActivityList, DoujinGrid など）
 - `src/components/detail/` — 詳細ページ専用（PurchaseBar, RelatedWorks）
 - `src/components/mdx/` — MDX 内で `import` して使用するコンポーネント（Gallery）
-- `src/components/ui/` — 汎用UI（AvailabilityBadge, SectionHeading, ThemeToggle）
-- `src/components/units/` — 小粒度の共通部品
+- `src/components/ui/` — 汎用UI（ThemeToggle）
+- `src/components/units/mdx/` — MDX の画像差し替え（mdxpicture）
 
 **`ThemeToggle.tsx` のみ React コンポーネント**（クライアントサイドのインタラクション）。その他は Astro コンポーネント。
 
@@ -98,7 +101,9 @@ import Foo from "@/components/Foo.astro"  // src/ を @ でエイリアス
 
 CSS Custom Properties は `src/styles/global.css` に定義。ダーク（デフォルト）/ ライト切り替えは `data-theme="light"` 属性で制御。
 
-主要カスタムプロパティ: `--bg`, `--surface`, `--accent`（オレンジ系）, `--accent-teal`, `--text`, `--text-muted`, `--border`
+主要カスタムプロパティ: `--bg`, `--surface`, `--text-primary`, `--text-body`, `--text-muted`, `--border`, `--kind-doujin` / `--kind-writing` / `--kind-dev` / `--kind-race`（活動区分の色。`data-kind` 属性を付けた要素では `--kind` で参照できる）
+
+区分色を変更する場合は、ヒートマップのセル（区分色を背景 22% / 42% / 100% で混色）と文字のコントラスト比を両テーマで 4.5:1 以上に保つこと。
 
 フォント:
 - 本文/見出し: Noto Sans JP（Google Fonts）
