@@ -116,3 +116,6 @@ dist/**
 dist/
 .astro
 .astro/**
+
+# Cloudflare cf CLI build output and local state
+.cloudflare/
