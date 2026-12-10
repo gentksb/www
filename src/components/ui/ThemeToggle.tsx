@@ -26,7 +26,12 @@ export function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+      aria-label={
+        theme === "dark"
+          ? "ライトテーマに切り替える"
+          : "ダークテーマに切り替える"
+      }
+      type="button"
       style={{
         background: "none",
         border: "1px solid var(--border)",
@@ -37,20 +42,12 @@ export function ThemeToggle() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        transition: "border-color 0.2s, color 0.2s",
         flexShrink: 0
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = "var(--border-hover)"
-        e.currentTarget.style.color = "var(--text-primary)"
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = "var(--border)"
-        e.currentTarget.style.color = "var(--text-muted)"
       }}
     >
       {theme === "dark" ? (
         <svg
+          aria-hidden="true"
           width="16"
           height="16"
           viewBox="0 0 24 24"
@@ -72,6 +69,7 @@ export function ThemeToggle() {
         </svg>
       ) : (
         <svg
+          aria-hidden="true"
           width="16"
           height="16"
           viewBox="0 0 24 24"

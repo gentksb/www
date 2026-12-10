@@ -2,6 +2,7 @@
 title: "2020-21年シクロクロス全日本選手権　男子エリートに出場しました"
 date: 2020-12-01
 draft: false
+category: "achievement"
 tags: ["Achivements"]
 # cover: ""
 ---

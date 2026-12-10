@@ -1,0 +1,53 @@
+---
+import { SOCIALS } from "@/data/socials"
+
+const year = new Date().getFullYear()
+---
+
+<footer class="site-footer">
+  <div class="container inner">
+    <p>© {year} Gen / 幻想サイクル</p>
+    <ul aria-label="外部アカウント">
+      {SOCIALS.map((s) => (
+        <li>
+          <a href={s.url} rel="me noopener">
+            {s.name}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a href="/rss.xml">RSS</a>
+      </li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 96px;
+  }
+  .inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding-block: 28px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+  a {
+    color: var(--text-muted);
+  }
+  a:hover {
+    color: var(--text-primary);
+  }
+</style>

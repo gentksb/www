@@ -3,6 +3,7 @@ title: "東方我楽多叢誌で「東方オトハナビ」全曲レビュー企
 date: 2021-08-26
 draft: false
 category: "writing"
+outlet: "東方我楽多叢誌"
 tags: ["Achivements"]
 # cover: ""
 ---

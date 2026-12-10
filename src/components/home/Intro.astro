@@ -1,0 +1,211 @@
+---
+import { PROFILE } from "@/data/about"
+import {
+  KINDS,
+  KIND_ORDER,
+  formatDate,
+  type Activity,
+  type ActivityKind
+} from "@/data/activities"
+
+type RoleSummary = { label?: string; count: number; unit: string; span: string }
+
+type Props = {
+  summaries: Record<ActivityKind, RoleSummary>
+  latest: Activity[]
+}
+const { summaries, latest } = Astro.props
+---
+
+<section class="intro container" aria-labelledby="intro-heading">
+  <div class="identity">
+    <h1 id="intro-heading">
+      {PROFILE.name}
+      <span class="h1-sub">
+        {PROFILE.kana} / {PROFILE.handle}
+      </span>
+    </h1>
+    <p class="summary">{PROFILE.summary}</p>
+  </div>
+
+  <ul class="roles" aria-label="活動区分ごとの実績">
+    {KIND_ORDER.map((kind) => (
+      <li data-kind={kind}>
+        <a href={`#${kind}`}>
+          <span class="role-label">
+            {summaries[kind].label ?? KINDS[kind].heading}
+          </span>
+          <span class="role-count">
+            {summaries[kind].count}
+            <span class="role-unit">{summaries[kind].unit}</span>
+          </span>
+          <span class="role-span">{summaries[kind].span}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <div class="latest">
+    <h2 class="mono-label">最近の活動</h2>
+    <ol>
+      {latest.map((a) => (
+        <li data-kind={a.kind}>
+          {a.date && (
+            <time datetime={a.date.toISOString().slice(0, 10)}>
+              {formatDate(a.date)}
+            </time>
+          )}
+          <span class="latest-kind">{KINDS[a.kind].label}</span>
+          <a href={a.url}>{a.title}</a>
+        </li>
+      ))}
+    </ol>
+    <p class="more">
+      <a href="/activities/">全活動の一覧</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-areas:
+      "identity latest"
+      "roles roles";
+    gap: 40px 56px;
+    padding-block: 56px 40px;
+  }
+  .identity {
+    grid-area: identity;
+  }
+  h1 {
+    font-size: clamp(2.5rem, 7vw, 4rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+  .h1-sub {
+    display: block;
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+  .summary {
+    margin-top: 20px;
+    max-width: 38em;
+    line-height: 1.9;
+  }
+
+  .roles {
+    grid-area: roles;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--border);
+  }
+  .roles li + li {
+    border-left: 1px solid var(--border);
+  }
+  .roles a {
+    display: grid;
+    gap: 4px;
+    padding: 20px 20px 18px;
+    text-decoration: none;
+    border-top: 3px solid var(--kind);
+    margin-top: -1px;
+    height: 100%;
+  }
+  .roles a:hover {
+    background: var(--surface-hover);
+  }
+  .role-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .role-count {
+    font-family: var(--font-mono);
+    font-size: 2.25rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--text-primary);
+  }
+  .role-unit {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    margin-left: 4px;
+    color: var(--text-muted);
+  }
+  .role-span {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .latest {
+    grid-area: latest;
+    align-self: end;
+  }
+  .latest ol {
+    list-style: none;
+    margin-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .latest li {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    gap: 2px 10px;
+    align-items: baseline;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875rem;
+  }
+  .latest time,
+  .latest-kind {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .latest-kind {
+    color: var(--kind);
+  }
+  .latest li a {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+  .latest li a:hover,
+  .more a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .more {
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .more a {
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 800px) {
+    .intro {
+      grid-template-columns: 1fr;
+      grid-template-areas: "identity" "roles" "latest";
+      padding-top: 40px;
+    }
+    .roles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .roles li:nth-child(3) {
+      border-left: none;
+    }
+    .roles li:nth-child(n + 3) {
+      border-top: 1px solid var(--border);
+    }
+  }
+</style>

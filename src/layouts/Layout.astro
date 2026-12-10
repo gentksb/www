@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css"
+import SiteHeader from "@/components/site/SiteHeader.astro"
+import SiteFooter from "@/components/site/SiteFooter.astro"
 
 export interface Props {
   title: string
@@ -9,11 +11,12 @@ export interface Props {
 
 const { title, description, og_image } = Astro.props
 const isTopPage = Astro.url.pathname === "/"
-const site = Astro.url.origin
+const site = Astro.site ?? Astro.url.origin
+const canonical = new URL(Astro.url.pathname, site).href
 const defaultDesc =
   "ゲン(@gen_sobunya, gentksb, gensobunya)のポートフォリオサイト兼、同人サークル「幻想サイクル」の公式WEBサイト"
 const metaDesc = description ?? defaultDesc
-const ogImage = site + (og_image ?? "/images/logo.jpg")
+const ogImage = new URL(og_image ?? "/images/logo.jpg", site).href
 ---
 
 <!doctype html>
@@ -21,24 +24,31 @@ const ogImage = site + (og_image ?? "/images/logo.jpg")
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="canonical" href={canonical} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Gen's Portfolio"
+      href="/rss.xml"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;600;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;900&family=JetBrains+Mono:wght@500;600&display=swap"
     />
     <meta name="description" content={metaDesc} />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Open Graph -->
     <meta property="og:type" content={isTopPage ? "website" : "article"} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={metaDesc} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:alt" content="gen_sobunya icon" />
 
-    <!-- Twitter Card -->
     <meta
       name="twitter:card"
       content={isTopPage ? "summary" : "summary_large_image"}
@@ -47,11 +57,10 @@ const ogImage = site + (og_image ?? "/images/logo.jpg")
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={metaDesc} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="article cover image" />
 
     <title>{title}</title>
+    <slot name="head" />
 
-    <!-- Theme initialization (prevents flash) -->
     <script is:inline>
       const theme =
         localStorage.getItem("theme") ??
@@ -62,22 +71,32 @@ const ogImage = site + (og_image ?? "/images/logo.jpg")
     </script>
   </head>
   <body>
-    <slot />
-    <script>
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const e of entries) {
-            if (e.isIntersecting) {
-              e.target.classList.add("visible")
-              observer.unobserve(e.target)
-            }
-          }
-        },
-        { threshold: 0.12 }
-      )
-      document
-        .querySelectorAll(".fade-in, .slide-in")
-        .forEach((el) => observer.observe(el))
-    </script>
+    <a href="#main" class="skip-link">
+      本文へ移動
+    </a>
+    <SiteHeader />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
   </body>
 </html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: 12px;
+    top: -100px;
+    z-index: 100;
+    padding: 8px 16px;
+    background: var(--text-primary);
+    color: var(--bg);
+    font-weight: 600;
+  }
+  .skip-link:focus {
+    top: 12px;
+  }
+  main:focus {
+    outline: none;
+  }
+</style>

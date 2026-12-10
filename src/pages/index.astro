@@ -1,49 +1,204 @@
 ---
+import { getCollection } from "astro:content"
 import Layout from "@/layouts/Layout.astro"
-import Hero from "@/components/Hero.astro"
-import FloatingNav from "@/components/FloatingNav.astro"
-import Products from "@/components/sections/Products.astro"
-import Publications from "@/components/sections/Publications.astro"
-import Writing from "@/components/sections/Writing.astro"
-import About from "@/components/sections/About.astro"
-import Links from "@/components/sections/Links.astro"
+import Intro from "@/components/home/Intro.astro"
+import ActivityHeatmap from "@/components/home/ActivityHeatmap.astro"
+import KindSection from "@/components/home/KindSection.astro"
+import ActivityList from "@/components/home/ActivityList.astro"
+import RaceList from "@/components/home/RaceList.astro"
+import DoujinGrid from "@/components/home/DoujinGrid.astro"
+import AboutSection from "@/components/home/AboutSection.astro"
+import LinksSection from "@/components/home/LinksSection.astro"
+import { PROFILE, SKILLS } from "@/data/about"
 import { SOCIALS } from "@/data/socials"
+import { PRODUCTS } from "@/data/products"
+import {
+  KIND_ORDER,
+  RACE_SOURCE,
+  getActivities,
+  yearRange,
+  type ActivityKind
+} from "@/data/activities"
+
+const activities = await getActivities()
+const years = yearRange(activities)
+const byKind = (kind: ActivityKind) => activities.filter((a) => a.kind === kind)
+
+const books = (
+  await getCollection(
+    "portfolio",
+    ({ data }) => !data.draft && data.category === "doujin"
+  )
+).sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+const bookYears = new Set(books.map((b) => b.data.date.getFullYear()))
+const doujinOthers = byKind("doujin").filter(
+  (a) => !books.some((b) => `/${b.id}/` === a.url)
+)
+
+const undatedProducts = PRODUCTS.filter((p) => p.since === undefined)
+const yearSpan = (ys: number[]) => {
+  const min = Math.min(...ys)
+  const max = Math.max(...ys)
+  return min === max ? `${min}` : `${min}–${max}`
+}
+const span = (kind: ActivityKind) => {
+  const ys = byKind(kind).map((a) => a.year)
+  if (kind === "dev" && undatedProducts.length > 0)
+    return `${Math.min(...ys)}–現在`
+  return yearSpan(ys)
+}
+
+const championships = byKind("race").filter((a) => a.championship)
+
+const summaries = {
+  doujin: { count: books.length, unit: "冊", span: span("doujin") },
+  writing: {
+    count: byKind("writing").length,
+    unit: "本",
+    span: span("writing")
+  },
+  dev: {
+    count: byKind("dev").length + undatedProducts.length,
+    unit: "件",
+    span: span("dev")
+  },
+  race: {
+    label: "CX全日本",
+    count: championships.length,
+    unit: "回出場",
+    span: yearSpan(championships.map((a) => a.year))
+  }
+}
+
+const latest = activities
+  .filter((a) => a.date && !(a.kind === "race" && a.external))
+  .slice(0, 4)
+
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: Astro.site?.href,
+  mainEntity: {
+    "@type": "Person",
+    name: PROFILE.name,
+    alternateName: PROFILE.alternateNames,
+    jobTitle: PROFILE.jobTitle,
+    description: PROFILE.summary,
+    knowsAbout: SKILLS,
+    sameAs: SOCIALS.map((s) => s.url),
+    memberOf: { "@type": "Organization", name: PROFILE.circle }
+  }
+})
 ---
 
-<Layout title="Gen's Portfolio">
-  <FloatingNav />
-  <Hero />
-  <Products />
-  <Publications />
-  <Writing />
-  <About />
-  <Links />
-  <footer
-    class="section-pad"
-    style="border-top:1px solid var(--border);padding:28px var(--content-padding);display:flex;justify-content:space-between;align-items:center;max-width:960px;margin:0 auto;flex-wrap:wrap;gap:12px"
-  >
-    <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-subtle);letter-spacing:0.06em">
-      © 2025 Gen / 幻想サイクル
-    </span>
-    <div style="display:flex;gap:16px">
-      {SOCIALS.map((s) => (
-        <a
-          href={s.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={s.name}
-          style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);text-decoration:none;transition:color 0.2s"
-          class="footer-social"
-        >
-          {s.name}
-        </a>
-      ))}
-    </div>
-  </footer>
+<Layout title="Gen's Portfolio / 幻想サイクル">
+  <script slot="head" type="application/ld+json" set:html={jsonLd} />
+  <Intro summaries={summaries} latest={latest} />
+  <ActivityHeatmap activities={activities} years={years} />
+
+  {KIND_ORDER.map((kind) => {
+    switch (kind) {
+      case "doujin":
+        return (
+          <KindSection kind="doujin" count={`${books.length}冊`}>
+            <DoujinGrid books={books} />
+            {doujinOthers.length > 0 && (
+              <>
+                <h3 class="sub-heading">頒布・電子化のお知らせ</h3>
+                <ActivityList items={doujinOthers} anchoredYears={bookYears} />
+              </>
+            )}
+          </KindSection>
+        )
+      case "dev":
+        return (
+          <KindSection kind="dev" count={`${summaries.dev.count}件`}>
+            <ul class="products">
+              {undatedProducts.map((p) => (
+                <li>
+                  {p.url ? (
+                    <a href={p.url} rel="noopener">
+                      {p.name}
+                    </a>
+                  ) : (
+                    <span>{p.name}</span>
+                  )}
+                  <span class="product-status">公開中</span>
+                  <p>{p.tagline}</p>
+                </li>
+              ))}
+            </ul>
+            <ActivityList items={byKind("dev")} />
+          </KindSection>
+        )
+      case "race":
+        return (
+          <KindSection kind="race" count={`${byKind("race").length}レース`}>
+            <RaceList items={byKind("race")} />
+            <p class="source-note">
+              レース結果の出典：
+              <a href={RACE_SOURCE} rel="noopener">
+                AJOCC リザルト（data.cyclocross.jp）
+              </a>
+            </p>
+          </KindSection>
+        )
+      default:
+        return (
+          <KindSection kind={kind} count={`${byKind(kind).length}件`}>
+            <ActivityList items={byKind(kind)} />
+          </KindSection>
+        )
+    }
+  })}
+
+  <AboutSection />
+  <LinksSection />
 </Layout>
 
 <style>
-  .footer-social:hover {
+  .sub-heading {
+    margin-top: 40px;
+    font-size: 1rem;
+    font-weight: 600;
     color: var(--text-primary);
+  }
+  .source-note {
+    margin-top: 24px;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+  .source-note a {
+    color: inherit;
+    text-underline-offset: 4px;
+  }
+  .products {
+    list-style: none;
+    margin-top: 24px;
+    display: grid;
+    gap: 12px;
+  }
+  .products li {
+    padding: 16px 20px;
+    border: 1px solid var(--border-hover);
+    border-left: 3px solid var(--kind-dev);
+  }
+  .products a,
+  .products span:first-child {
+    font-weight: 600;
+    font-size: 1.0625rem;
+    color: var(--text-primary);
+    text-underline-offset: 4px;
+  }
+  .product-status {
+    margin-left: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .products p {
+    margin-top: 4px;
+    font-size: 0.875rem;
+    color: var(--text-muted);
   }
 </style>

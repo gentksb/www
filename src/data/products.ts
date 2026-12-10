@@ -1,33 +1,29 @@
 export type Product = {
   name: string
   tagline: string
-  desc: string
-  url: string
-  cta: string
+  url?: string
   stack: string[]
-  status: "Active" | "Beta"
-}
-
-export type RetiredProduct = {
-  name: string
-  period: string
+  status: "active" | "retired"
+  since?: number
+  period?: string
 }
 
 export const PRODUCTS: Product[] = [
   {
     name: "AJOCC Toys",
-    tagline: "シクロクロスレース情報を拡張するChrome Extension",
-    desc: "AJOCCのレース結果ページに便利な機能を追加するChrome拡張機能。レース結果の閲覧体験を向上させます。",
+    tagline:
+      "AJOCC のシクロクロスレース結果ページに機能を追加する Chrome 拡張機能",
     url: "https://chromewebstore.google.com/detail/ajocctoys/amaehgcenbhjoacemfgiljkfmjlglabi",
-    cta: "Chrome Web Store",
     stack: ["Chrome Extension", "JavaScript"],
-    status: "Active"
-  }
-]
-
-export const RETIRED_PRODUCTS: RetiredProduct[] = [
+    status: "active",
+    since: 2025
+  },
   {
     name: "AJOCCランクカードジェネレーター",
+    tagline: "AJOCC のランクカード画像を生成する Web サービス",
+    stack: [],
+    status: "retired",
+    since: 2019,
     period: "2019–2024"
   }
 ]

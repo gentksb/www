@@ -1,0 +1,89 @@
+---
+import { anchorId, type Activity } from "@/data/activities"
+
+type Props = {
+  items: Activity[]
+  anchoredYears?: Set<number>
+}
+const { items, anchoredYears } = Astro.props
+const seen = new Set<number>(anchoredYears)
+const rows = items.map((item) => {
+  const first = !seen.has(item.year)
+  seen.add(item.year)
+  return { item, id: first ? anchorId(item.kind, item.year) : undefined }
+})
+---
+
+<ol class="activity-list">
+  {rows.map(({ item, id }) => (
+    <li id={id}>
+      {item.date ? (
+        <time datetime={item.date.toISOString().slice(0, 10)}>{item.year}</time>
+      ) : (
+        <span class="year">{item.year}</span>
+      )}
+      <div class="body">
+        {item.url ? (
+          <a
+            href={item.url}
+            class="title"
+            rel={item.external ? "noopener" : undefined}
+          >
+            {item.title}
+          </a>
+        ) : (
+          <span class="title">{item.title}</span>
+        )}
+        {(item.note || item.status) && (
+          <p class="note">
+            {item.note}
+            {item.status && <span class="status">{item.status}</span>}
+          </p>
+        )}
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .activity-list {
+    list-style: none;
+    margin-top: 24px;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: 16px;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  time,
+  .year {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    padding-top: 2px;
+  }
+  .title {
+    font-weight: 600;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+  a.title:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .note {
+    margin-top: 2px;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+  .status {
+    margin-left: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  li:target {
+    background: var(--surface-hover);
+  }
+</style>

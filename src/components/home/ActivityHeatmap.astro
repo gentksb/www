@@ -1,0 +1,227 @@
+---
+import {
+  KINDS,
+  KIND_ORDER,
+  anchorId,
+  type Activity,
+  type ActivityKind
+} from "@/data/activities"
+
+type Props = {
+  activities: Activity[]
+  years: number[]
+}
+const { activities, years } = Astro.props
+
+const counts = new Map<string, number>()
+for (const a of activities) {
+  const key = anchorId(a.kind, a.year)
+  counts.set(key, (counts.get(key) ?? 0) + 1)
+}
+const countOf = (kind: ActivityKind, year: number) =>
+  counts.get(anchorId(kind, year)) ?? 0
+const rowMax = (kind: ActivityKind) =>
+  Math.max(...years.map((year) => countOf(kind, year)))
+const level = (kind: ActivityKind, n: number) =>
+  n === 0 ? 0 : Math.ceil((n / rowMax(kind)) * 3)
+const totalOf = (kind: ActivityKind) =>
+  activities.filter((a) => a.kind === kind).length
+---
+
+<section
+  id="timeline"
+  class="container timeline"
+  aria-labelledby="timeline-heading"
+>
+  <h2 id="timeline-heading">活動年表</h2>
+  <p class="lead">
+    {years[0]}年から{years.at(-1)}
+    年までの、区分ごとの成果物と活動の件数です。数字を選ぶと、その年の一覧へ移動します。
+  </p>
+
+  <div class="scroll" role="region" aria-label="活動年表の表" tabindex="0">
+    <table>
+      <caption class="sr-only">活動区分別・年別の件数</caption>
+      <thead>
+        <tr>
+          <th scope="col">
+            <span class="sr-only">区分</span>
+          </th>
+          {years.map((y) => (
+            <th scope="col" class="year">
+              {y}
+            </th>
+          ))}
+          <th scope="col" class="total">
+            計
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {KIND_ORDER.map((kind) => (
+          <tr data-kind={kind}>
+            <th scope="row" class="kind">
+              {KINDS[kind].label}
+            </th>
+            {years.map((year) => {
+              const n = countOf(kind, year)
+              return (
+                <td data-level={level(kind, n)}>
+                  {n > 0 ? (
+                    <a href={`#${anchorId(kind, year)}`}>
+                      {n}
+                      <span class="sr-only">件</span>
+                    </a>
+                  ) : (
+                    <span class="sr-only">0件</span>
+                  )}
+                </td>
+              )
+            })}
+            <td class="total">{totalOf(kind)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <p class="legend">
+    <span>色の濃さ（区分ごとの最多年との比）</span>
+    <span class="swatch" data-level="1" aria-hidden="true"></span>3分の1以下
+    <span class="swatch" data-level="2" aria-hidden="true"></span>3分の2以下
+    <span class="swatch" data-level="3" aria-hidden="true"></span>3分の2超
+  </p>
+</section>
+
+<style>
+  .timeline {
+    padding-block: 40px;
+  }
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--text-primary);
+  }
+  .lead {
+    margin-top: 8px;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+  .scroll {
+    margin-top: 24px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  table {
+    width: 100%;
+    min-width: 40rem;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 4px;
+    font-family: var(--font-mono);
+  }
+  th {
+    font-weight: 500;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .year {
+    padding-bottom: 4px;
+    text-align: center;
+  }
+  thead th:first-child {
+    width: 5rem;
+  }
+  th.total {
+    width: 3rem;
+  }
+  .kind {
+    text-align: left;
+    padding-right: 12px;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--kind);
+    white-space: nowrap;
+  }
+  td {
+    height: 2.75rem;
+    padding: 0;
+    text-align: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+  }
+  td[data-level="0"] {
+    background: transparent;
+  }
+  td[data-level="1"],
+  td[data-level="2"],
+  td[data-level="3"] {
+    border-color: transparent;
+  }
+  [data-level="1"] {
+    background: color-mix(
+      in srgb,
+      var(--kind, var(--text-muted)) 22%,
+      var(--bg)
+    );
+  }
+  [data-level="2"] {
+    background: color-mix(
+      in srgb,
+      var(--kind, var(--text-muted)) 42%,
+      var(--bg)
+    );
+  }
+  [data-level="3"] {
+    background: var(--kind, var(--text-muted));
+  }
+  td a {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 2.75rem;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+  td[data-level="3"] a {
+    color: var(--bg);
+  }
+  td a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  td a:focus-visible {
+    outline-offset: 1px;
+  }
+  td.total {
+    border: none;
+    color: var(--text-primary);
+    padding-left: 8px;
+  }
+  th.total {
+    padding-left: 8px;
+  }
+
+  .legend {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .legend span:first-child {
+    margin-right: 6px;
+  }
+  .swatch {
+    --kind: var(--text-muted);
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-left: 8px;
+  }
+</style>

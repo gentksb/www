@@ -1,0 +1,90 @@
+---
+import { ThemeToggle } from "@/components/ui/ThemeToggle"
+import { KINDS, KIND_ORDER } from "@/data/activities"
+
+const navItems = [
+  { href: "/#timeline", label: "年表" },
+  ...KIND_ORDER.map((kind) => ({
+    href: `/#${kind}`,
+    label: KINDS[kind].label
+  })),
+  { href: "/#about", label: "About" },
+  { href: "/#links", label: "Links" }
+]
+---
+
+<header class="site-header">
+  <div class="container inner">
+    <a href="/" class="brand">
+      Gen<span class="brand-sub">幻想サイクル</span>
+    </a>
+    <nav aria-label="サイト内">
+      <ul>
+        {navItems.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <ThemeToggle client:load />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--border);
+  }
+  .inner {
+    display: flex;
+    align-items: center;
+    gap: 16px 24px;
+    flex-wrap: wrap;
+    padding-block: 14px;
+  }
+  .brand {
+    font-weight: 900;
+    font-size: 1.125rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .brand-sub {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  nav {
+    margin-left: auto;
+  }
+  ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+  }
+  nav a {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding-block: 4px;
+  }
+  nav a:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 640px) {
+    nav {
+      order: 3;
+      margin-left: 0;
+      width: 100%;
+    }
+    .inner :global(button) {
+      margin-left: auto;
+    }
+  }
+</style>

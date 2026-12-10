@@ -1,0 +1,670 @@
+{
+  "source": "https://data.cyclocross.jp/racer/XTK-000-0013",
+  "races": [
+    {
+      "date": "2026-11-29",
+      "name": "湘南#2御殿場CX",
+      "category": "ME2",
+      "rank": "4",
+      "url": "https://data.cyclocross.jp/race/29233"
+    },
+    {
+      "date": "2026-10-12",
+      "name": "湘南#1開成",
+      "category": "ME2",
+      "rank": "10",
+      "url": "https://data.cyclocross.jp/race/28379"
+    },
+    {
+      "date": "2026-01-12",
+      "name": "湘南#3中井",
+      "category": "ME2",
+      "rank": "25",
+      "url": "https://data.cyclocross.jp/race/26586"
+    },
+    {
+      "date": "2025-11-09",
+      "name": "MHCX#12",
+      "category": "ME2",
+      "rank": "18",
+      "url": "https://data.cyclocross.jp/race/24830"
+    },
+    {
+      "date": "2025-10-13",
+      "name": "湘南#1開成",
+      "category": "ME2",
+      "rank": "13",
+      "url": "https://data.cyclocross.jp/race/24422"
+    },
+    {
+      "date": "2025-10-05",
+      "name": "茨城1",
+      "category": "ME2",
+      "rank": "45",
+      "url": "https://data.cyclocross.jp/race/24343"
+    },
+    {
+      "date": "2025-02-23",
+      "name": "茨城6",
+      "category": "ME1",
+      "rank": "26",
+      "url": "https://data.cyclocross.jp/race/23975"
+    },
+    {
+      "date": "2025-02-09",
+      "name": "CXT2025#2",
+      "category": "ME1",
+      "rank": "64",
+      "url": "https://data.cyclocross.jp/race/23351"
+    },
+    {
+      "date": "2025-01-12",
+      "name": "湘南#3中井",
+      "category": "ME1",
+      "rank": "18",
+      "url": "https://data.cyclocross.jp/race/22924"
+    },
+    {
+      "date": "2025-01-05",
+      "name": "CXCHIBA#14",
+      "category": "ME1",
+      "rank": "56",
+      "url": "https://data.cyclocross.jp/race/22849"
+    },
+    {
+      "date": "2024-11-10",
+      "name": "MHCX#11",
+      "category": "ME1",
+      "rank": "72",
+      "url": "https://data.cyclocross.jp/race/22080"
+    },
+    {
+      "date": "2024-10-13",
+      "name": "湘南#1開成",
+      "category": "ME1",
+      "rank": "20",
+      "url": "https://data.cyclocross.jp/race/21707"
+    },
+    {
+      "date": "2024-02-18",
+      "name": "茨城5",
+      "category": "ME1",
+      "rank": "34",
+      "url": "https://data.cyclocross.jp/race/20747"
+    },
+    {
+      "date": "2024-02-11",
+      "name": "湘南中井",
+      "category": "ME1",
+      "rank": "21",
+      "url": "https://data.cyclocross.jp/race/20400"
+    },
+    {
+      "date": "2024-01-28",
+      "name": "茨城4",
+      "category": "C1",
+      "rank": "24",
+      "url": "https://data.cyclocross.jp/race/20203"
+    },
+    {
+      "date": "2024-01-07",
+      "name": "湘南開成",
+      "category": "ME1",
+      "rank": "28",
+      "url": "https://data.cyclocross.jp/race/19637"
+    },
+    {
+      "date": "2023-12-10",
+      "name": "松伏",
+      "category": "ME1",
+      "rank": "DNF",
+      "url": "https://data.cyclocross.jp/race/19046"
+    },
+    {
+      "date": "2023-11-05",
+      "name": "MHCX#10",
+      "category": "ME1",
+      "rank": "60",
+      "url": "https://data.cyclocross.jp/race/18161"
+    },
+    {
+      "date": "2023-10-29",
+      "name": "御殿場CX",
+      "category": "ME1",
+      "rank": "7",
+      "url": "https://data.cyclocross.jp/race/18102"
+    },
+    {
+      "date": "2023-10-09",
+      "name": "茨城1",
+      "category": "ME1",
+      "rank": "55",
+      "url": "https://data.cyclocross.jp/race/17905"
+    },
+    {
+      "date": "2023-02-26",
+      "name": "茨城5",
+      "category": "ME1",
+      "rank": "12",
+      "url": "https://data.cyclocross.jp/race/17069"
+    },
+    {
+      "date": "2023-02-11",
+      "name": "CXT2023#1",
+      "category": "C1",
+      "rank": "12",
+      "url": "https://data.cyclocross.jp/race/18048"
+    },
+    {
+      "date": "2023-02-05",
+      "name": "SHN#3",
+      "category": "ME1",
+      "rank": "8",
+      "url": "https://data.cyclocross.jp/race/16505"
+    },
+    {
+      "date": "2023-01-29",
+      "name": "茨城4",
+      "category": "C1",
+      "rank": "6",
+      "url": "https://data.cyclocross.jp/race/16365"
+    },
+    {
+      "date": "2023-01-08",
+      "name": "CXCHIBA#12",
+      "category": "ME1",
+      "rank": "29",
+      "url": "https://data.cyclocross.jp/race/16042"
+    },
+    {
+      "date": "2022-12-17",
+      "name": "宇都宮1 UCI-Men",
+      "category": "Elite",
+      "rank": "47",
+      "url": "https://data.cyclocross.jp/race/15668"
+    },
+    {
+      "date": "2022-12-11",
+      "name": "NODACX#1",
+      "category": "C1",
+      "rank": "25",
+      "url": "https://data.cyclocross.jp/race/15588"
+    },
+    {
+      "date": "2022-11-27",
+      "name": "前橋#1",
+      "category": "C1",
+      "rank": "13",
+      "url": "https://data.cyclocross.jp/race/15306"
+    },
+    {
+      "date": "2022-11-12",
+      "name": "信州5",
+      "category": "ME1",
+      "rank": "51",
+      "url": "https://data.cyclocross.jp/race/14963"
+    },
+    {
+      "date": "2022-11-06",
+      "name": "MHCX#9",
+      "category": "C1",
+      "rank": "40",
+      "url": "https://data.cyclocross.jp/race/14814"
+    },
+    {
+      "date": "2022-10-23",
+      "name": "SHN#1",
+      "category": "ME1",
+      "rank": "9",
+      "url": "https://data.cyclocross.jp/race/14654"
+    },
+    {
+      "date": "2022-10-10",
+      "name": "茨城2",
+      "category": "C1",
+      "rank": "47",
+      "url": "https://data.cyclocross.jp/race/14474"
+    },
+    {
+      "date": "2022-03-13",
+      "name": "SHN#1",
+      "category": "C1",
+      "rank": "17",
+      "url": "https://data.cyclocross.jp/race/14067"
+    },
+    {
+      "date": "2022-01-09",
+      "name": "CXCHIBA#11",
+      "category": "C1",
+      "rank": "28",
+      "url": "https://data.cyclocross.jp/race/13579"
+    },
+    {
+      "date": "2021-12-12",
+      "name": "全日本day2 UCI-Men",
+      "category": "Elite",
+      "rank": "51",
+      "url": "https://data.cyclocross.jp/race/13311"
+    },
+    {
+      "date": "2021-11-21",
+      "name": "関西U琵琶GP UCI-Men",
+      "category": "Elite",
+      "rank": "54 (80%Out)",
+      "url": "https://data.cyclocross.jp/race/12799"
+    },
+    {
+      "date": "2021-11-14",
+      "name": "信州6",
+      "category": "ME",
+      "rank": "47",
+      "url": "https://data.cyclocross.jp/race/11964"
+    },
+    {
+      "date": "2021-11-13",
+      "name": "信州5",
+      "category": "エリート男子",
+      "rank": "50",
+      "url": "https://data.cyclocross.jp/race/11944"
+    },
+    {
+      "date": "2021-11-07",
+      "name": "MHCX#8",
+      "category": "C1",
+      "rank": "39",
+      "url": "https://data.cyclocross.jp/race/12491"
+    },
+    {
+      "date": "2021-10-03",
+      "name": "茨城2",
+      "category": "C1",
+      "rank": "35",
+      "url": "https://data.cyclocross.jp/race/11695"
+    },
+    {
+      "date": "2021-03-14",
+      "name": "CXCHIBA#9-2",
+      "category": "C1",
+      "rank": "18",
+      "url": "https://data.cyclocross.jp/race/11609"
+    },
+    {
+      "date": "2020-12-20",
+      "name": "東海2020#3",
+      "category": "C1",
+      "rank": "23",
+      "url": "https://data.cyclocross.jp/race/11198"
+    },
+    {
+      "date": "2020-11-29",
+      "name": "全日本day2",
+      "category": "男子エリート",
+      "rank": "64 (80%Out)",
+      "url": "https://data.cyclocross.jp/race/10944"
+    },
+    {
+      "date": "2020-11-01",
+      "name": "MHCX#7",
+      "category": "C1",
+      "rank": "51",
+      "url": "https://data.cyclocross.jp/race/10643"
+    },
+    {
+      "date": "2020-10-25",
+      "name": "茨城2",
+      "category": "C1",
+      "rank": "58",
+      "url": "https://data.cyclocross.jp/race/10559"
+    },
+    {
+      "date": "2020-09-27",
+      "name": "茨城1b",
+      "category": "C1",
+      "rank": "32",
+      "url": "https://data.cyclocross.jp/race/10215"
+    },
+    {
+      "date": "2020-02-23",
+      "name": "東海2019#8",
+      "category": "C1",
+      "rank": "17",
+      "url": "https://data.cyclocross.jp/race/10042"
+    },
+    {
+      "date": "2020-02-09",
+      "name": "関西J日吉",
+      "category": "C1",
+      "rank": "50 (LapOut)",
+      "url": "https://data.cyclocross.jp/race/9868"
+    },
+    {
+      "date": "2020-02-02",
+      "name": "関西8桂川",
+      "category": "C1",
+      "rank": "63",
+      "url": "https://data.cyclocross.jp/race/9776"
+    },
+    {
+      "date": "2020-01-19",
+      "name": "関西7堺",
+      "category": "C1",
+      "rank": "33",
+      "url": "https://data.cyclocross.jp/race/9615"
+    },
+    {
+      "date": "2020-01-13",
+      "name": "関西くろ",
+      "category": "C1",
+      "rank": "16",
+      "url": "https://data.cyclocross.jp/race/9542"
+    },
+    {
+      "date": "2020-01-12",
+      "name": "東海2019#5",
+      "category": "C1",
+      "rank": "65 (LapOut)",
+      "url": "https://data.cyclocross.jp/race/9513"
+    },
+    {
+      "date": "2020-01-05",
+      "name": "関西6希望",
+      "category": "C1",
+      "rank": "45",
+      "url": "https://data.cyclocross.jp/race/9414"
+    },
+    {
+      "date": "2019-12-22",
+      "name": "広島中央森林公園2",
+      "category": "C1",
+      "rank": "7",
+      "url": "https://data.cyclocross.jp/race/9345"
+    },
+    {
+      "date": "2019-12-15",
+      "name": "関西5マイ",
+      "category": "C1",
+      "rank": "50",
+      "url": "https://data.cyclocross.jp/race/9249"
+    },
+    {
+      "date": "2019-12-08",
+      "name": "全日本day2",
+      "category": "男子エリート",
+      "rank": "50 (80%Out)",
+      "url": "https://data.cyclocross.jp/race/9178"
+    },
+    {
+      "date": "2019-12-01",
+      "name": "関西4信太",
+      "category": "C1",
+      "rank": "23",
+      "url": "https://data.cyclocross.jp/race/9127"
+    },
+    {
+      "date": "2019-11-24",
+      "name": "関西3美山",
+      "category": "C1",
+      "rank": "28",
+      "url": "https://data.cyclocross.jp/race/9028"
+    },
+    {
+      "date": "2019-11-17",
+      "name": "東海2019#1",
+      "category": "C1",
+      "rank": "13",
+      "url": "https://data.cyclocross.jp/race/8953"
+    },
+    {
+      "date": "2019-11-10",
+      "name": "関西2富田",
+      "category": "C1",
+      "rank": "22",
+      "url": "https://data.cyclocross.jp/race/8780"
+    },
+    {
+      "date": "2019-10-27",
+      "name": "関西1紀川",
+      "category": "C1",
+      "rank": "56",
+      "url": "https://data.cyclocross.jp/race/8689"
+    },
+    {
+      "date": "2019-02-10",
+      "name": "前橋#2 JCX",
+      "category": "C1",
+      "rank": "37 (80%Out)",
+      "url": "https://data.cyclocross.jp/race/7747"
+    },
+    {
+      "date": "2019-02-03",
+      "name": "関西8桂川",
+      "category": "C1",
+      "rank": "32",
+      "url": "https://data.cyclocross.jp/race/7681"
+    },
+    {
+      "date": "2019-01-27",
+      "name": "東海2018#7",
+      "category": "C1",
+      "rank": "20",
+      "url": "https://data.cyclocross.jp/race/7540"
+    },
+    {
+      "date": "2019-01-20",
+      "name": "関西7堺",
+      "category": "C1",
+      "rank": "52",
+      "url": "https://data.cyclocross.jp/race/7459"
+    },
+    {
+      "date": "2019-01-13",
+      "name": "東海2018#6",
+      "category": "C1",
+      "rank": "71 (80%Out)",
+      "url": "https://data.cyclocross.jp/race/7341"
+    },
+    {
+      "date": "2019-01-12",
+      "name": "東海2018#5",
+      "category": "C1",
+      "rank": "36",
+      "url": "https://data.cyclocross.jp/race/7318"
+    },
+    {
+      "date": "2019-01-06",
+      "name": "関西5希望",
+      "category": "C1",
+      "rank": "DNF",
+      "url": "https://data.cyclocross.jp/race/7195"
+    },
+    {
+      "date": "2018-12-23",
+      "name": "関西J日吉",
+      "category": "C1",
+      "rank": "30 (LapOut)",
+      "url": "https://data.cyclocross.jp/race/7098"
+    },
+    {
+      "date": "2018-12-16",
+      "name": "関西4信太",
+      "category": "C1",
+      "rank": "40",
+      "url": "https://data.cyclocross.jp/race/6999"
+    },
+    {
+      "date": "2018-12-09",
+      "name": "全日本day2",
+      "category": "ME",
+      "rank": "64 (LapOut)",
+      "url": "https://data.cyclocross.jp/race/6936"
+    },
+    {
+      "date": "2018-11-25",
+      "name": "関西Uマキ2 UCI-Men",
+      "category": "Elite",
+      "rank": "81 (LapOut)",
+      "url": "https://data.cyclocross.jp/race/6804"
+    },
+    {
+      "date": "2018-11-18",
+      "name": "信州6 UCI-Men",
+      "category": "Elite",
+      "rank": "86",
+      "url": "https://data.cyclocross.jp/race/6734"
+    },
+    {
+      "date": "2018-11-17",
+      "name": "信州5 UCI-Men",
+      "category": "Elite",
+      "rank": "72",
+      "url": "https://data.cyclocross.jp/race/6729"
+    },
+    {
+      "date": "2018-11-10",
+      "name": "MHCX5-1 UCI-Men",
+      "category": "Elite",
+      "rank": "61",
+      "url": "https://data.cyclocross.jp/race/6558"
+    },
+    {
+      "date": "2018-11-04",
+      "name": "関西2紀川",
+      "category": "C1",
+      "rank": "42",
+      "url": "https://data.cyclocross.jp/race/6497"
+    },
+    {
+      "date": "2018-10-28",
+      "name": "東北1 UCI-Men",
+      "category": "Elite",
+      "rank": "37",
+      "url": "https://data.cyclocross.jp/race/6357"
+    },
+    {
+      "date": "2018-10-21",
+      "name": "信州2",
+      "category": "C1",
+      "rank": "77 (80%Out)",
+      "url": "https://data.cyclocross.jp/race/6343"
+    },
+    {
+      "date": "2018-10-14",
+      "name": "中国2",
+      "category": "C1",
+      "rank": "33 (80%Out)",
+      "url": "https://data.cyclocross.jp/race/6255"
+    },
+    {
+      "date": "2018-02-25",
+      "name": "東海2017#8",
+      "category": "C1",
+      "rank": "17",
+      "url": "https://data.cyclocross.jp/race/5947"
+    },
+    {
+      "date": "2018-02-12",
+      "name": "関西柏原",
+      "category": "C1",
+      "rank": "25",
+      "url": "https://data.cyclocross.jp/race/5707"
+    },
+    {
+      "date": "2018-02-10",
+      "name": "東京#1",
+      "category": "C1",
+      "rank": "33",
+      "url": "https://data.cyclocross.jp/race/5742"
+    },
+    {
+      "date": "2018-02-04",
+      "name": "関西10桂川",
+      "category": "C1",
+      "rank": "48",
+      "url": "https://data.cyclocross.jp/race/5641"
+    },
+    {
+      "date": "2018-01-28",
+      "name": "くろんど",
+      "category": "C1",
+      "rank": "12",
+      "url": "https://data.cyclocross.jp/race/5540"
+    },
+    {
+      "date": "2018-01-21",
+      "name": "東海2017#7",
+      "category": "C1",
+      "rank": "82",
+      "url": "https://data.cyclocross.jp/race/5486"
+    },
+    {
+      "date": "2018-01-20",
+      "name": "東海2017#6",
+      "category": "C1",
+      "rank": "29",
+      "url": "https://data.cyclocross.jp/race/5449"
+    },
+    {
+      "date": "2018-01-14",
+      "name": "関西8堺",
+      "category": "C1",
+      "rank": "39",
+      "url": "https://data.cyclocross.jp/race/5297"
+    },
+    {
+      "date": "2018-01-07",
+      "name": "関西7希望",
+      "category": "C1",
+      "rank": "50",
+      "url": "https://data.cyclocross.jp/race/5214"
+    },
+    {
+      "date": "2017-12-24",
+      "name": "関西6J烏丸",
+      "category": "C2",
+      "rank": "1",
+      "url": "https://data.cyclocross.jp/race/5109"
+    },
+    {
+      "date": "2017-12-17",
+      "name": "関西5マイ",
+      "category": "C2",
+      "rank": "5",
+      "url": "https://data.cyclocross.jp/race/5032"
+    },
+    {
+      "date": "2017-12-03",
+      "name": "関西4美山",
+      "category": "C2",
+      "rank": "17",
+      "url": "https://data.cyclocross.jp/race/4789"
+    },
+    {
+      "date": "2017-11-26",
+      "name": "CCH-178-4",
+      "category": "C2",
+      "rank": "3",
+      "url": "https://data.cyclocross.jp/race/4643"
+    },
+    {
+      "date": "2017-11-12",
+      "name": "TYM#1",
+      "category": "C2",
+      "rank": "3",
+      "url": "https://data.cyclocross.jp/race/4381"
+    },
+    {
+      "date": "2017-11-03",
+      "name": "MHCX4",
+      "category": "C2",
+      "rank": "37",
+      "url": "https://data.cyclocross.jp/race/4329"
+    },
+    {
+      "date": "2017-10-15",
+      "name": "CCH-167-1",
+      "category": "C2",
+      "rank": "4",
+      "url": "https://data.cyclocross.jp/race/4111"
+    }
+  ]
+}

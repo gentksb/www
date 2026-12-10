@@ -3,11 +3,20 @@
 // Custom Element で実装し、DOM 接続時に自己初期化する。
 ---
 
-<gallery-viewer role="region" aria-label="サンプルページ" tabindex="0">
-  <div class="gallery-track">
+<gallery-viewer>
+  <div
+    class="gallery-track"
+    role="region"
+    aria-label="サンプルページ"
+    tabindex="0"
+  >
     <slot />
   </div>
-  <div class="gallery-indicator" aria-hidden="true"></div>
+  <div
+    class="gallery-indicator"
+    role="group"
+    aria-label="表示するスライドを選択"
+  ></div>
 </gallery-viewer>
 
 <style>
@@ -70,7 +79,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--text-subtle);
+    background: var(--text-muted);
     transition:
       background 0.25s,
       transform 0.25s;
@@ -137,6 +146,7 @@
         btn.type = "button"
         btn.className = i === 0 ? "dot-btn active" : "dot-btn"
         btn.setAttribute("aria-label", `スライド ${i + 1}`)
+        btn.setAttribute("aria-current", i === 0 ? "true" : "false")
 
         const inner = document.createElement("span")
         inner.className = "dot-inner"
@@ -155,7 +165,10 @@
             if (!entry.isIntersecting) continue
             const idx = items.indexOf(entry.target as Element)
             if (idx === -1) continue
-            btns.forEach((b, i) => b.classList.toggle("active", i === idx))
+            btns.forEach((b, i) => {
+              b.classList.toggle("active", i === idx)
+              b.setAttribute("aria-current", i === idx ? "true" : "false")
+            })
           }
         },
         { root: track, threshold: 0.5 }
@@ -166,7 +179,10 @@
       btns.forEach((btn, i) => {
         btn.addEventListener("click", () => {
           items[i]?.scrollIntoView({
-            behavior: "smooth",
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+              .matches
+              ? "auto"
+              : "smooth",
             block: "nearest",
             inline: "start"
           })

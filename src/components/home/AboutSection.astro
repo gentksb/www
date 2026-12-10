@@ -1,0 +1,72 @@
+---
+import { SKILLS, INTERESTS } from "@/data/about"
+---
+
+<section id="about" class="container block" aria-labelledby="about-heading">
+  <h2 id="about-heading">About</h2>
+  <dl>
+    <div>
+      <dt class="mono-label">仕事</dt>
+      <dd>
+        Solutions Architect としてプリセールス領域を担当。Ex-AWS、現在は Splunk
+        Observability。
+      </dd>
+    </div>
+    <div>
+      <dt class="mono-label">技術</dt>
+      <dd>
+        <ul class="tags">
+          {SKILLS.map((s) => (
+            <li>{s}</li>
+          ))}
+        </ul>
+      </dd>
+    </div>
+    <div>
+      <dt class="mono-label">関心</dt>
+      <dd>
+        <ul class="tags">
+          {INTERESTS.map((s) => (
+            <li>{s}</li>
+          ))}
+        </ul>
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<style>
+  .block {
+    padding-block: 48px;
+  }
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--text-primary);
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  dl {
+    margin-top: 16px;
+    display: grid;
+    gap: 14px;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: 16px;
+    align-items: baseline;
+  }
+  .tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tags li {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 2px 10px;
+    border: 1px solid var(--border-hover);
+  }
+</style>

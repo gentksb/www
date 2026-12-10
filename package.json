@@ -12,7 +12,8 @@
     "start": "cf dev",
     "build": "astro build",
     "deploy:production": "cf deploy ./dist",
-    "deploy:preview": "cf previews deploy ./dist"
+    "deploy:preview": "cf previews deploy ./dist",
+    "cx:sync": "node scripts/cx-sync.ts"
   },
   "repository": {
     "type": "git",
@@ -28,11 +29,9 @@
     "@astrojs/react": "^7.1.9",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
-    "@iconify-json/mdi": "^1.2.3",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
-    "astro-icon": "^1.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sharp": "^0.35.6",

@@ -3,6 +3,7 @@ title: "岸田教団&THE明星ロケッツのライブレポート企画で大�
 date: 2019-11-06
 draft: false
 category: "writing"
+outlet: "岸田教団&THE明星ロケッツ"
 tags: ["Achivements"]
 # cover: ""
 ---

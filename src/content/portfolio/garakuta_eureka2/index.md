@@ -3,6 +3,7 @@ title: "東方我楽多叢誌「ユレカ vol.2」ライブレポート企画で
 date: 2022-12-15
 draft: false
 category: "writing"
+outlet: "東方我楽多叢誌"
 tags: ["Achivements"]
 # cover: ""
 ---
