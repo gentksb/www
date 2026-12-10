@@ -15,7 +15,8 @@ export const PRODUCTS: Product[] = [
       "AJOCC のシクロクロスレース結果ページに機能を追加する Chrome 拡張機能",
     url: "https://chromewebstore.google.com/detail/ajocctoys/amaehgcenbhjoacemfgiljkfmjlglabi",
     stack: ["Chrome Extension", "JavaScript"],
-    status: "active"
+    status: "active",
+    since: 2025
   },
   {
     name: "AJOCCランクカードジェネレーター",
