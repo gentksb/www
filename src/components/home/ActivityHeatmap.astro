@@ -3,6 +3,7 @@ import {
   KINDS,
   KIND_ORDER,
   anchorId,
+  seasonLabel,
   type Activity,
   type ActivityKind
 } from "@/data/activities"
@@ -38,6 +39,9 @@ const totalOf = (kind: ActivityKind) =>
     {years[0]}年から{years.at(-1)}
     年までの、区分ごとの成果物と活動の件数です。数字を選ぶと、その年の一覧へ移動します。
   </p>
+  <p class="lead">
+    競技はシーズン（9月から翌年3月）単位で集計し、開始年の列に数えます。例：2025列は2025-26シーズンの件数です。
+  </p>
 
   <div class="scroll" role="region" aria-label="活動年表の表" tabindex="0">
     <table>
@@ -70,7 +74,11 @@ const totalOf = (kind: ActivityKind) =>
                   {n > 0 ? (
                     <a href={`#${anchorId(kind, year)}`}>
                       {n}
-                      <span class="sr-only">件</span>
+                      <span class="sr-only">
+                        {kind === "race"
+                          ? `件（${seasonLabel(year)}シーズン）`
+                          : "件"}
+                      </span>
                     </a>
                   ) : (
                     <span class="sr-only">0件</span>

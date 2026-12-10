@@ -52,6 +52,19 @@ export const RACE_SOURCE = RACES.source
 
 const isChampionship = (name: string) => name.includes("全日本")
 
+const SEASON_START_MONTH = 9
+
+export const seasonOf = (date: Date) =>
+  date.getMonth() + 1 >= SEASON_START_MONTH
+    ? date.getFullYear()
+    : date.getFullYear() - 1
+
+export const seasonLabel = (season: number) =>
+  `${season}-${String((season + 1) % 100).padStart(2, "0")}`
+
+export const periodLabel = (kind: ActivityKind, year: number) =>
+  kind === "race" ? `${seasonLabel(year)}シーズン` : `${year}年`
+
 const formatRank = (rank: string) => rank.replace(/^(\d+)/, "$1位")
 
 type PortfolioData = CollectionEntry<"portfolio">["data"]
@@ -81,14 +94,12 @@ export async function getActivities(): Promise<Activity[]> {
     const date = new Date(race.date)
     const championship = isChampionship(race.name)
     const entry = championship
-      ? raceEntries.find(
-          (e) => e.data.date.getFullYear() === date.getFullYear()
-        )
+      ? raceEntries.find((e) => seasonOf(e.data.date) === seasonOf(date))
       : undefined
     if (entry) linkedEntryIds.add(entry.id)
     return {
       kind: "race",
-      year: date.getFullYear(),
+      year: seasonOf(date),
       date,
       title: `${race.name} ${race.category}`.trim(),
       url: entry ? `/${entry.id}/` : race.url,
@@ -104,7 +115,10 @@ export async function getActivities(): Promise<Activity[]> {
     return [
       {
         kind,
-        year: entry.data.date.getFullYear(),
+        year:
+          kind === "race"
+            ? seasonOf(entry.data.date)
+            : entry.data.date.getFullYear(),
         date: entry.data.date,
         title: entry.data.title,
         url: `/${entry.id}/`,
@@ -133,9 +147,9 @@ export async function getActivities(): Promise<Activity[]> {
         ]
   )
 
+  const sortKey = (a: Activity) => a.date?.getTime() ?? Date.UTC(a.year, 0, 1)
   return [...fromEntries, ...fromRaces, ...fromProducts].sort(
-    (a, b) =>
-      b.year - a.year || (b.date?.getTime() ?? 0) - (a.date?.getTime() ?? 0)
+    (a, b) => sortKey(b) - sortKey(a)
   )
 }
 

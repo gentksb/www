@@ -1,5 +1,5 @@
 ---
-import { anchorId, type Activity } from "@/data/activities"
+import { anchorId, seasonLabel, type Activity } from "@/data/activities"
 
 type Props = {
   items: Activity[]
@@ -19,7 +19,7 @@ const monthDay = (date: Date) =>
       aria-labelledby={`${anchorId("race", year)}-heading`}
     >
       <h3 id={`${anchorId("race", year)}-heading`}>
-        {year}
+        {seasonLabel(year)}
         <span class="race-count">{races.length}レース</span>
       </h3>
       <ol>
