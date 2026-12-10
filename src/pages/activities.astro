@@ -1,68 +1,50 @@
 ---
-import { getCollection } from "astro:content"
 import Layout from "@/layouts/Layout.astro"
+import { KINDS, getActivities } from "@/data/activities"
 
-const rawMdPages = await getCollection("portfolio", ({ data }) => {
-  return data.draft !== true
-})
-const mdPages = rawMdPages.sort(
-  (a, b) => b.data.date.getTime() - a.data.date.getTime()
-)
+const activities = await getActivities()
 ---
 
-<Layout title="Gen's Portfolio - History">
-  <div style="max-width:960px;margin:0 auto;padding:80px var(--content-padding)">
-    <a
-      href="/"
-      style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);text-decoration:none;display:inline-flex;align-items:center;gap:8px;margin-bottom:40px;transition:color 0.2s"
-      class="back-link"
+<Layout title="全活動の一覧 - Gen's Portfolio">
+  <div class="container page">
+    <h1>全活動の一覧</h1>
+    <p class="lead">
+      {activities.length}件の成果物と活動を新しい順に掲載しています。
+    </p>
+    <div
+      class="scroll"
+      role="region"
+      aria-labelledby="activities-caption"
+      tabindex="0"
     >
-      ← トップへ戻る
-    </a>
-    <h1 style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--text-muted);letter-spacing:0.14em;margin-bottom:32px">
-      ALL ACTIVITIES
-    </h1>
-    <div style="overflow-x:auto">
-      <table style="width:100%;border-collapse:collapse">
+      <table>
+        <caption id="activities-caption" class="sr-only">
+          全活動の一覧
+        </caption>
         <thead>
-          <tr style="border-bottom:1px solid var(--border)">
-            <th style="font-family:var(--font-mono);font-size:11px;color:var(--text-subtle);text-align:left;padding:8px 16px 8px 0;font-weight:500">
-              Date
-            </th>
-            <th style="font-family:var(--font-mono);font-size:11px;color:var(--text-subtle);text-align:left;padding:8px 16px 8px 0;font-weight:500">
-              Title
-            </th>
-            <th style="font-family:var(--font-mono);font-size:11px;color:var(--text-subtle);text-align:left;padding:8px 0;font-weight:500">
-              Tags
-            </th>
+          <tr>
+            <th scope="col">年月日</th>
+            <th scope="col">区分</th>
+            <th scope="col">タイトル</th>
+            <th scope="col">掲載先・補足</th>
           </tr>
         </thead>
         <tbody>
-          {mdPages.map((pageInfo) => (
-            <tr
-              style="border-bottom:1px solid var(--border)"
-              class="activity-row"
-            >
-              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);padding:12px 16px 12px 0;white-space:nowrap">
-                {pageInfo.data.date.toLocaleDateString("ja-JP")}
+          {activities.map((a) => (
+            <tr data-kind={a.kind}>
+              <td class="date">
+                {a.date ? (
+                  <time datetime={a.date.toISOString().slice(0, 10)}>
+                    {a.date.toLocaleDateString("ja-JP")}
+                  </time>
+                ) : (
+                  a.year
+                )}
               </td>
-              <td style="padding:12px 16px 12px 0">
-                <a
-                  href={`/${pageInfo.id}/`}
-                  style="font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--text-body);text-decoration:none;transition:color 0.2s"
-                  class="activity-link"
-                >
-                  {pageInfo.data.title}
-                </a>
-              </td>
-              <td style="padding:12px 0">
-                <div style="display:flex;gap:4px;flex-wrap:wrap">
-                  {pageInfo.data.tags?.map((tag) => (
-                    <span style="font-family:var(--font-mono);font-size:10px;color:var(--text-subtle);padding:2px 6px;border:1px solid var(--border)">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+              <td class="kind">{KINDS[a.kind].label}</td>
+              <td>{a.url ? <a href={a.url}>{a.title}</a> : a.title}</td>
+              <td class="note">
+                {[a.note, a.status].filter(Boolean).join(" / ")}
               </td>
             </tr>
           ))}
@@ -73,10 +55,60 @@ const mdPages = rawMdPages.sort(
 </Layout>
 
 <style>
-  .back-link:hover {
+  .page {
+    padding-top: 48px;
+  }
+  h1 {
+    font-size: 2rem;
+    font-weight: 900;
     color: var(--text-primary);
   }
-  .activity-link:hover {
+  .lead {
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+  .scroll {
+    margin-top: 24px;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+  th {
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 8px 16px 8px 0;
+    border-bottom: 1px solid var(--border-hover);
+  }
+  td {
+    padding: 10px 16px 10px 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .date {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .kind {
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--kind);
+  }
+  td a {
     color: var(--text-primary);
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+  .note {
+    color: var(--text-muted);
+    font-size: 0.8125rem;
   }
 </style>

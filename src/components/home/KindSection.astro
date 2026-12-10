@@ -1,0 +1,62 @@
+---
+import { KINDS, type ActivityKind } from "@/data/activities"
+
+type Props = {
+  kind: ActivityKind
+  count?: string
+}
+const { kind, count } = Astro.props
+const headingId = `${kind}-heading`
+---
+
+<section
+  id={kind}
+  class="kind-section container"
+  data-kind={kind}
+  aria-labelledby={headingId}
+>
+  <div class="head">
+    <h2 id={headingId}>{KINDS[kind].heading}</h2>
+    {count && <p class="count">{count}</p>}
+  </div>
+  <p class="desc">{KINDS[kind].description}</p>
+  <slot />
+</section>
+
+<style>
+  .kind-section {
+    padding-block: 48px;
+  }
+  .head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    position: relative;
+  }
+  .head::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 48px;
+    height: 3px;
+    background: var(--kind);
+  }
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--text-primary);
+  }
+  .count {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+  .desc {
+    margin-top: 8px;
+    max-width: 44em;
+    font-size: 0.9375rem;
+  }
+</style>

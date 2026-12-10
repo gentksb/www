@@ -1,31 +1,30 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* ── CSS Custom Properties (Dark theme: default) ── */
 :root {
   --font-display: "Noto Sans JP", sans-serif;
   --font-body: "Noto Sans JP", sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", monospace;
 
-  /* Dark */
   --bg: #0a0a0a;
   --surface: #141414;
   --surface-hover: #1e1e1e;
   --text-primary: #e8e8e8;
-  --text-body: #b0b0b0;
+  --text-body: #c4c4c4;
   --text-muted: #8a8a8a;
-  --text-subtle: #6b6b6b;
   --border: #2a2a2a;
   --border-hover: #3d3d3d;
-  --nav-bg: #1a1a1ae8;
-  --nav-active-bg: rgba(255, 255, 255, 0.09);
   --accent: #ff6b4a;
   --accent-teal: #4ecdc4;
-  --accent-border: #ff6b4a50;
-  --card-overlay: rgba(0, 0, 0, 0.12);
   --selection: #ff6b4a30;
-  --hero-grain-opacity: 0.025;
-  --content-padding: 48px;
+
+  --kind-doujin: #ff6b4a;
+  --kind-writing: #4ecdc4;
+  --kind-dev: #9b8cff;
+  --kind-race: #d4c95a;
+
+  --content-width: 1040px;
+  --content-padding: 40px;
 }
 
 [data-theme="light"] {
@@ -33,22 +32,33 @@
   --surface: #ffffff;
   --surface-hover: #f5f4f0;
   --text-primary: #1a1a1a;
-  --text-body: #3d3d3d;
+  --text-body: #333333;
   --text-muted: #6e6e6e;
-  --text-subtle: #8f8f8f;
   --border: #e0ded8;
   --border-hover: #c8c6be;
-  --nav-bg: #ffffffe8;
-  --nav-active-bg: rgba(0, 0, 0, 0.06);
   --accent: #b8301f;
   --accent-teal: #1e7a72;
-  --accent-border: #b8301f40;
-  --card-overlay: rgba(0, 0, 0, 0.06);
   --selection: #b8301f20;
-  --hero-grain-opacity: 0.015;
+
+  --kind-doujin: #b8301f;
+  --kind-writing: #1e7a72;
+  --kind-dev: #5a48c8;
+  --kind-race: #6f6100;
 }
 
-/* ── Reset ── */
+[data-kind="doujin"] {
+  --kind: var(--kind-doujin);
+}
+[data-kind="writing"] {
+  --kind: var(--kind-writing);
+}
+[data-kind="dev"] {
+  --kind: var(--kind-dev);
+}
+[data-kind="race"] {
+  --kind: var(--kind-race);
+}
+
 *,
 *::before,
 *::after {
@@ -63,90 +73,67 @@
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 24px;
   font-family: var(--font-body);
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   background: var(--bg);
   color: var(--text-body);
+  font-size: 1rem;
   min-height: 100vh;
-  overflow-x: hidden;
-  transition:
-    background 0.4s ease,
-    color 0.4s ease;
 }
 
 a {
   color: inherit;
 }
 
-/* ── Animations ── */
-@keyframes heroFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 3px;
 }
 
-@keyframes drift {
-  0%,
-  100% {
-    opacity: 0.3;
-  }
-  50% {
-    opacity: 0.7;
-  }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-/* ── Fade-in via IntersectionObserver ── */
-.fade-in {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.fade-in.visible {
-  opacity: 1;
-  transform: translateY(0);
+.container {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding-inline: var(--content-padding);
 }
 
-.slide-in {
-  opacity: 0;
-  transform: translateX(-12px);
-  transition:
-    opacity 0.45s ease,
-    transform 0.45s ease;
-}
-.slide-in.visible {
-  opacity: 1;
-  transform: translateX(0);
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
 }
 
-/* ── Work card hover ── */
-.work-card img {
-  transition:
-    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.4s ease;
-}
-.work-card:hover img {
-  transform: scale(1.04);
-}
-
-/* ── Prose overrides (Tailwind Typography) ── */
 .prose {
   --tw-prose-body: var(--text-body);
   --tw-prose-headings: var(--text-primary);
   --tw-prose-links: var(--accent-teal);
   --tw-prose-bold: var(--text-primary);
   --tw-prose-counters: var(--text-muted);
-  --tw-prose-bullets: var(--text-subtle);
+  --tw-prose-bullets: var(--text-muted);
   --tw-prose-hr: var(--border);
   --tw-prose-quotes: var(--text-muted);
   --tw-prose-quote-borders: var(--border);
@@ -154,19 +141,18 @@ a {
   --tw-prose-pre-bg: var(--surface);
 }
 
-/* ── Mobile ── */
 @media (max-width: 640px) {
   :root {
     --content-padding: 20px;
   }
-  .works-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 14px !important;
-  }
-  .about-grid {
-    grid-template-columns: 1fr !important;
-  }
-  .hero-title {
-    font-size: 52px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
   }
 }

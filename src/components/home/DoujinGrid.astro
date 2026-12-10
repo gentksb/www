@@ -1,0 +1,115 @@
+---
+import type { CollectionEntry } from "astro:content"
+import { Picture } from "astro:assets"
+import { anchorId } from "@/data/activities"
+
+type Props = {
+  books: CollectionEntry<"portfolio">[]
+}
+const { books } = Astro.props
+
+const AVAILABILITY_LABEL = {
+  available: "頒布中",
+  soldout: "頒布終了",
+  upcoming: "準備中",
+  "digital-only": "電子版のみ"
+} as const
+
+const seen = new Set<number>()
+const rows = books.map((book) => {
+  const year = book.data.date.getFullYear()
+  const id = seen.has(year) ? undefined : anchorId("doujin", year)
+  seen.add(year)
+  return { book, id }
+})
+---
+
+<ol class="grid">
+  {rows.map(({ book, id }) => (
+    <li id={id}>
+      <a href={`/${book.id}/`}>
+        <div class="cover">
+          {book.data.cover ? (
+            <Picture
+              src={book.data.cover}
+              alt=""
+              widths={[180, 360]}
+              sizes="(max-width: 640px) 33vw, 160px"
+              loading="lazy"
+            />
+          ) : null}
+        </div>
+        <span class="title">{book.data.title}</span>
+      </a>
+      <p class="meta">
+        <time datetime={book.data.date.toISOString().slice(0, 10)}>
+          {book.data.date.getFullYear()}
+        </time>
+        {book.data.availability && (
+          <span data-availability={book.data.availability}>
+            {AVAILABILITY_LABEL[book.data.availability]}
+          </span>
+        )}
+      </p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .grid {
+    list-style: none;
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 28px 20px;
+  }
+  a {
+    display: block;
+    text-decoration: none;
+  }
+  .cover {
+    aspect-ratio: 1 / 1.414;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .cover :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .title {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text-primary);
+  }
+  a:hover .title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .meta {
+    margin-top: 4px;
+    display: flex;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  [data-availability="available"] {
+    color: var(--kind-doujin);
+  }
+  li:target .cover {
+    outline: 2px solid var(--kind-doujin);
+    outline-offset: 3px;
+  }
+  @media (max-width: 640px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px 12px;
+    }
+  }
+</style>
