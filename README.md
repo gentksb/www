@@ -6,7 +6,16 @@ This is repository for gensobunya's portfolio website w/o blog.
 
 ## Build & Deploy Pipeline
 
-GitOps by Cloudflare Pages.
+Cloudflare Workers Static Assets にデプロイします。`master` への push で Workers Builds が `pnpm build` と `pnpm deploy:production` を実行します。
+
+| コマンド | 内容 |
+| --- | --- |
+| `pnpm dev` | `cf dev` 経由で `astro dev` を起動 |
+| `pnpm build` | `astro build` で `dist/` を生成 |
+| `pnpm deploy:production` | `cf deploy ./dist` で assets-only Worker として本番デプロイ |
+| `pnpm deploy:preview` | `cf previews deploy ./dist` でブランチ名のプレビューをデプロイ |
+
+Worker の設定は `cloudflare.config.ts` で管理します。手元からデプロイする場合は `pnpm exec cf auth login` で認証します。
 
 ---
 

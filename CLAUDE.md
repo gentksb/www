@@ -6,17 +6,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Gen（@gen_sobunya）のポートフォリオサイト兼、同人サークル「幻想サイクル」の公式WEBサイト。
 **URL**: https://www.gensobunya.net  
-**デプロイ**: Cloudflare Pages（GitHub連携のGitOps）
+**デプロイ**: Cloudflare Workers Static Assets（`cf` CLI、Workers Builds による GitHub 連携の GitOps）
 
-技術スタック: Astro 6 + TypeScript + Tailwind CSS + MDX
+技術スタック: Astro 7 + TypeScript + Tailwind CSS + MDX
 
 ## 開発コマンド
 
 ```bash
-pnpm dev       # 開発サーバー起動（localhost:4321）
-pnpm build     # 本番ビルド（dist/）
-pnpm preview   # ビルド後プレビュー
+pnpm dev                 # cf dev 経由で astro dev を起動（localhost:4321）
+pnpm build               # 本番ビルド（dist/）
+pnpm deploy:production   # dist/ を assets-only Worker として本番デプロイ（cf deploy ./dist）
+pnpm deploy:preview      # dist/ をブランチ名のプレビューとしてデプロイ（cf previews deploy ./dist）
 ```
+
+`pnpm deploy` は pnpm 組み込みコマンドのため、デプロイには上記のスクリプト名を使う。
+
+Workers の設定は `cloudflare.config.ts`（`cf/config` の `defineConfig`）で管理する。Wrangler の設定ファイルは使わない。リダイレクトは `public/_redirects` で定義し、Workers Static Assets がそのまま解釈する。
 
 Lint/Format ツール（設定済みだが package.json にスクリプト未定義のため直接実行）:
 ```bash
