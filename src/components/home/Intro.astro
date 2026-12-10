@@ -8,7 +8,7 @@ import {
   type ActivityKind
 } from "@/data/activities"
 
-type RoleSummary = { count: number; unit: string; span: string }
+type RoleSummary = { label?: string; count: number; unit: string; span: string }
 
 type Props = {
   summaries: Record<ActivityKind, RoleSummary>
@@ -32,7 +32,9 @@ const { summaries, latest } = Astro.props
     {KIND_ORDER.map((kind) => (
       <li data-kind={kind}>
         <a href={`#${kind}`}>
-          <span class="role-label">{KINDS[kind].heading}</span>
+          <span class="role-label">
+            {summaries[kind].label ?? KINDS[kind].heading}
+          </span>
           <span class="role-count">
             {summaries[kind].count}
             <span class="role-unit">{summaries[kind].unit}</span>

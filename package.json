@@ -12,7 +12,8 @@
     "start": "cf dev",
     "build": "astro build",
     "deploy:production": "cf deploy ./dist",
-    "deploy:preview": "cf previews deploy ./dist"
+    "deploy:preview": "cf previews deploy ./dist",
+    "cx:sync": "node scripts/cx-sync.ts"
   },
   "repository": {
     "type": "git",

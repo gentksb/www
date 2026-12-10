@@ -1,0 +1,113 @@
+---
+import { anchorId, type Activity } from "@/data/activities"
+
+type Props = {
+  items: Activity[]
+}
+const { items } = Astro.props
+
+const groups = Map.groupBy(items, (item) => item.year)
+const monthDay = (date: Date) =>
+  `${String(date.getMonth() + 1).padStart(2, "0")}/${String(date.getDate()).padStart(2, "0")}`
+---
+
+<div class="race-years">
+  {[...groups].map(([year, races]) => (
+    <section
+      id={anchorId("race", year)}
+      class="race-year"
+      aria-labelledby={`${anchorId("race", year)}-heading`}
+    >
+      <h3 id={`${anchorId("race", year)}-heading`}>
+        {year}
+        <span class="race-count">{races.length}レース</span>
+      </h3>
+      <ol>
+        {races.map((race) => (
+          <li data-championship={race.championship ? "" : undefined}>
+            {race.date && (
+              <time datetime={race.date.toISOString().slice(0, 10)}>
+                {monthDay(race.date)}
+              </time>
+            )}
+            <a
+              href={race.url}
+              rel={race.external ? "noopener" : undefined}
+              class="race-name"
+            >
+              {race.title}
+            </a>
+            <span class="race-rank">{race.note}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</div>
+
+<style>
+  .race-years {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    gap: 32px 40px;
+  }
+  h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .race-count {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  ol {
+    list-style: none;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 3rem 1fr auto;
+    gap: 12px;
+    padding-block: 6px;
+    font-size: 0.875rem;
+    border-bottom: 1px solid var(--border);
+  }
+  time {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    padding-top: 2px;
+  }
+  .race-name {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+  .race-name:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  [data-championship] .race-name {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--kind);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .race-rank {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    padding-top: 2px;
+  }
+  .race-year:target h3 {
+    background: var(--surface-hover);
+  }
+</style>

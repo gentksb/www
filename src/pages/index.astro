@@ -5,6 +5,7 @@ import Intro from "@/components/home/Intro.astro"
 import ActivityHeatmap from "@/components/home/ActivityHeatmap.astro"
 import KindSection from "@/components/home/KindSection.astro"
 import ActivityList from "@/components/home/ActivityList.astro"
+import RaceList from "@/components/home/RaceList.astro"
 import DoujinGrid from "@/components/home/DoujinGrid.astro"
 import AboutSection from "@/components/home/AboutSection.astro"
 import LinksSection from "@/components/home/LinksSection.astro"
@@ -13,6 +14,7 @@ import { SOCIALS } from "@/data/socials"
 import { PRODUCTS } from "@/data/products"
 import {
   KIND_ORDER,
+  RACE_SOURCE,
   getActivities,
   yearRange,
   type ActivityKind
@@ -34,13 +36,19 @@ const doujinOthers = byKind("doujin").filter(
 )
 
 const undatedProducts = PRODUCTS.filter((p) => p.since === undefined)
-const span = (kind: ActivityKind) => {
-  const ys = byKind(kind).map((a) => a.year)
+const yearSpan = (ys: number[]) => {
   const min = Math.min(...ys)
   const max = Math.max(...ys)
-  if (kind === "dev" && undatedProducts.length > 0) return `${min}–現在`
   return min === max ? `${min}` : `${min}–${max}`
 }
+const span = (kind: ActivityKind) => {
+  const ys = byKind(kind).map((a) => a.year)
+  if (kind === "dev" && undatedProducts.length > 0)
+    return `${Math.min(...ys)}–現在`
+  return yearSpan(ys)
+}
+
+const championships = byKind("race").filter((a) => a.championship)
 
 const summaries = {
   doujin: { count: books.length, unit: "冊", span: span("doujin") },
@@ -54,10 +62,17 @@ const summaries = {
     unit: "件",
     span: span("dev")
   },
-  race: { count: byKind("race").length, unit: "回出場", span: span("race") }
+  race: {
+    label: "CX全日本",
+    count: championships.length,
+    unit: "回出場",
+    span: yearSpan(championships.map((a) => a.year))
+  }
 }
 
-const latest = activities.filter((a) => a.date).slice(0, 4)
+const latest = activities
+  .filter((a) => a.date && !(a.kind === "race" && a.external))
+  .slice(0, 4)
 
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
@@ -116,6 +131,18 @@ const jsonLd = JSON.stringify({
             <ActivityList items={byKind("dev")} />
           </KindSection>
         )
+      case "race":
+        return (
+          <KindSection kind="race" count={`${byKind("race").length}レース`}>
+            <RaceList items={byKind("race")} />
+            <p class="source-note">
+              レース結果の出典：
+              <a href={RACE_SOURCE} rel="noopener">
+                AJOCC リザルト（data.cyclocross.jp）
+              </a>
+            </p>
+          </KindSection>
+        )
       default:
         return (
           <KindSection kind={kind} count={`${byKind(kind).length}件`}>
@@ -135,6 +162,15 @@ const jsonLd = JSON.stringify({
     font-size: 1rem;
     font-weight: 600;
     color: var(--text-primary);
+  }
+  .source-note {
+    margin-top: 24px;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+  .source-note a {
+    color: inherit;
+    text-underline-offset: 4px;
   }
   .products {
     list-style: none;

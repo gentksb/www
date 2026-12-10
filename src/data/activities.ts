@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from "astro:content"
 import { PRODUCTS } from "@/data/products"
+import RACES from "@/data/races.json"
 
 export type ActivityKind = "doujin" | "writing" | "dev" | "race"
 
@@ -31,7 +32,7 @@ export const KINDS: Record<
     label: "競技",
     heading: "シクロクロス",
     description:
-      "JCX/AJOCC シクロクロスシリーズに参戦。全日本選手権の男子エリートに出場しました。"
+      "AJOCC のシクロクロスレースに参戦。シクロクロス全日本選手権の男子エリートにも出場しています。2017年以降のレース結果は AJOCC のリザルト（data.cyclocross.jp）から取り込んでいます。"
   }
 }
 
@@ -44,7 +45,14 @@ export type Activity = {
   external: boolean
   note?: string
   status?: string
+  championship?: boolean
 }
+
+export const RACE_SOURCE = RACES.source
+
+const isChampionship = (name: string) => name.includes("全日本")
+
+const formatRank = (rank: string) => rank.replace(/^(\d+)/, "$1位")
 
 type PortfolioData = CollectionEntry<"portfolio">["data"]
 
@@ -66,9 +74,33 @@ export function kindOf(data: PortfolioData): ActivityKind | undefined {
 export async function getActivities(): Promise<Activity[]> {
   const entries = await getCollection("portfolio", ({ data }) => !data.draft)
 
+  const raceEntries = entries.filter((e) => kindOf(e.data) === "race")
+  const linkedEntryIds = new Set<string>()
+
+  const fromRaces = RACES.races.map((race): Activity => {
+    const date = new Date(race.date)
+    const championship = isChampionship(race.name)
+    const entry = championship
+      ? raceEntries.find(
+          (e) => e.data.date.getFullYear() === date.getFullYear()
+        )
+      : undefined
+    if (entry) linkedEntryIds.add(entry.id)
+    return {
+      kind: "race",
+      year: date.getFullYear(),
+      date,
+      title: `${race.name} ${race.category}`.trim(),
+      url: entry ? `/${entry.id}/` : race.url,
+      external: !entry,
+      note: formatRank(race.rank),
+      championship
+    }
+  })
+
   const fromEntries = entries.flatMap((entry): Activity[] => {
     const kind = kindOf(entry.data)
-    if (!kind) return []
+    if (!kind || linkedEntryIds.has(entry.id)) return []
     return [
       {
         kind,
@@ -101,7 +133,7 @@ export async function getActivities(): Promise<Activity[]> {
         ]
   )
 
-  return [...fromEntries, ...fromProducts].sort(
+  return [...fromEntries, ...fromRaces, ...fromProducts].sort(
     (a, b) =>
       b.year - a.year || (b.date?.getTime() ?? 0) - (a.date?.getTime() ?? 0)
   )
