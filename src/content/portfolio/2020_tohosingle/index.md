@@ -3,6 +3,7 @@ title: "東方我楽多叢誌で東方アレンジのシングルCD記事を書�
 date: 2020-12-25
 draft: false
 category: "writing"
+outlet: "東方我楽多叢誌"
 tags: ["Achivements"]
 # cover: ""
 ---

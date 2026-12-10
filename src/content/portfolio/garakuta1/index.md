@@ -3,6 +3,7 @@ title: "東方我楽多叢誌に東方アレンジ曲レビューが掲載され
 date: 2020-05-20
 draft: false
 category: "writing"
+outlet: "東方我楽多叢誌"
 tags: ["Achivements"]
 # cover: ""
 ---

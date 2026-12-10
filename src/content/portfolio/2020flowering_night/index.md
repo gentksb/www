@@ -3,6 +3,7 @@ title: "東方我楽多叢誌のFlowering Night 2020ライブレポートを担�
 date: 2020-08-06
 draft: false
 category: "writing"
+outlet: "東方我楽多叢誌"
 tags: ["Achivements"]
 # cover: ""
 ---

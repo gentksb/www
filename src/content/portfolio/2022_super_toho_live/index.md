@@ -1,8 +1,9 @@
 ---
-title: "東方我楽多叢誌のFlowering Night 2020ライブレポートを担当しました"
+title: "東方我楽多叢誌の超東方LIVEステージ2022ライブレポートを担当しました"
 date: 2022-04-26
 draft: false
 category: "writing"
+outlet: "東方我楽多叢誌"
 tags: ["Achivements"]
 # cover: ""
 ---
