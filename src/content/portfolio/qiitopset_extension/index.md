@@ -12,7 +12,7 @@ tags: ["code", "ChromeExtension"]
 Qiitaのデザイン変更に伴って、qiita.comへアクセスした際にqiita.com/trendへリダイレクトされる仕様が追加されたので、qiita.comアクセス時にタグフィードをトップにするためのChrome拡張。
 オプション画面からリダイレクト先をタグフィードとタイムラインで切り替え可能です。
 
-作成過程の話については[Tech blog の記事](https://gensobunya-tech.hatenablog.com/entry/2019/11/08/220510)へどうぞ。
+作成過程の話については[Tech blogの記事](https://gensobunya-tech.hatenablog.com/entry/2019/11/08/220510)へどうぞ。
 
 ### Store
 

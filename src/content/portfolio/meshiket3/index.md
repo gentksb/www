@@ -6,16 +6,16 @@ tags: ["meshiket", "meshiket3", "Doujin"]
 cover: "./meshiket3_cierclecut.png"
 ---
 
-## 関西めしけっと 3
+## 関西めしけっと3
 
 ![image](./meshiket3_cierclecut.png)
 
-A06「なんとか技研」で[関西めしけっと 3](http://meshiket.dojin.com/sanka)に参加します。
+A06「なんとか技研」で[関西めしけっと3](http://meshiket.dojin.com/sanka)に参加します。
 
 > - 開催日時
->   - 2018 年 3 月 18 日(日) 午前 11 時 30 分から午後 15 時 00 分まで
+>   - 2018年3月18日(日) 午前11時30分から午後15時00分まで
 > - 会場
->   - シキボウホール 7F 大ホール
+>   - シキボウホール7F大ホール
 > - 交通手段
 >   - 地下鉄御堂筋線「本町」１番出口　徒歩２分
 

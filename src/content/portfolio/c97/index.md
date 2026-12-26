@@ -13,7 +13,7 @@ purchase:
 
 ## スペース
 
-**4 日目(12/31) 西 2 き 44b**です
+**4日目(12/31) 西2き44b**です
 
 ## おしながき
 
@@ -63,7 +63,7 @@ purchase:
 
 <div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://amzn.to/30Elg3j" data-iframely-url="//cdn.iframe.ly/i2ZWPew?iframe=card-small"></a></div></div>
 
-## 【既刊】2017 冬王滝　現場レポート
+## 【既刊】2017冬王滝　現場レポート
 
 ![image](./c93_sample03.jpg)
 
