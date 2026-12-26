@@ -38,7 +38,11 @@ Workers の設定は `cloudflare.config.ts`（`cf/config` の `defineConfig`）�
 
 `src/pages/` に固定ページを追加した場合は、テスト内の期待するページ一覧にも追加する。
 
-PR では `.github/workflows/test.yml` が build・test・lint・format:check・lint:text を実行する。`lint:text` は既存の本文に指摘が残っているため、失敗してもジョブは成功になる。
+PR では `.github/workflows/test.yml` が build・test・lint・format:check・lint:text を実行する。いずれかが失敗するとジョブも失敗する。
+
+### 日本語の表記
+
+全角文字と半角文字の間にはスペースを入れない（`textlint --fix` で修正できる。見出し・太字・リンクの文字列は検査されない）。固有名詞などで特定の行だけ検査から外す場合は、`<!-- textlint-disable ルール名 -->` と `<!-- textlint-enable ルール名 -->` で囲む（前後に空行が必要。例: `2020_gogatsu/index.md`）。MDX では HTML コメントを使えない。
 
 ## アーキテクチャと構造
 

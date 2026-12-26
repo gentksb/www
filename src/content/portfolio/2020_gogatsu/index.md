@@ -10,7 +10,11 @@ tags: ["Achivements"]
 
 [東方我楽多叢誌](https://touhougarakuta.com/)にて投資家・馬主その他の肩書を持つ「五月」氏に取材を行い、その内容を書かせて頂きました。
 
+<!-- textlint-disable jtf-style/4.1.1.句点(。) -->
+
 「東方から始めた人たち。」シリーズとして東方ネーム馬のルーツや投資家としての考えなどを語っていただいています。
+
+<!-- textlint-enable jtf-style/4.1.1.句点(。) -->
 
 <div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://touhougarakuta.com/gogatsu" data-iframely-url="//cdn.iframe.ly/fO10n8K?iframe=card-small"></a></div></div>
 
