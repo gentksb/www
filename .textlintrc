@@ -11,7 +11,8 @@
     "comments": true
   },
   "rules": {
-    "textlint-rule-preset-jtf-style": true,
-    "jtf-style/1.1.1.本文": false
+    "preset-jtf-style": {
+      "1.1.1.本文": false
+    }
   }
 }

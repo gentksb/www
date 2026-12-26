@@ -31,7 +31,9 @@ const jsonLd =
         author: { "@type": "Person", name: "Gen", url: Astro.site?.href },
         publisher: { "@type": "Organization", name: "幻想サイクル" },
         datePublished: data.date.toISOString().split("T")[0],
-        ...(data.cover ? { image: data.cover.src } : {}),
+        ...(data.cover
+          ? { image: new URL(data.cover.src, Astro.site).href }
+          : {}),
         ...(data.price
           ? {
               offers: {
