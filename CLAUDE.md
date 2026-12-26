@@ -15,6 +15,10 @@ Gen（@gen_sobunya）のポートフォリオサイト兼、同人サークル�
 ```bash
 pnpm dev                 # cf dev 経由で astro dev を起動（localhost:4321）
 pnpm build               # 本番ビルド（dist/）
+pnpm test                # dist/ の検査（先に pnpm build を実行する）
+pnpm lint                # ESLint
+pnpm format:check        # Prettier の整形チェック（src scripts tests .github）
+pnpm lint:text           # 日本語テキスト検証（textlint、jtf-style）
 pnpm deploy:production   # dist/ を assets-only Worker として本番デプロイ（cf deploy ./dist）
 pnpm deploy:preview      # dist/ をブランチ名のプレビューとしてデプロイ（cf previews deploy ./dist）
 pnpm cx:sync [file]      # AJOCC リザルトからレース結果を取得し src/data/races.json を更新
@@ -26,12 +30,15 @@ pnpm cx:sync [file]      # AJOCC リザルトからレース結果を取得し s
 
 Workers の設定は `cloudflare.config.ts`（`cf/config` の `defineConfig`）で管理する。Wrangler の設定ファイルは使わない。リダイレクトは `public/_redirects` で定義し、Workers Static Assets がそのまま解釈する。
 
-Lint/Format ツール（設定済みだが package.json にスクリプト未定義のため直接実行）:
-```bash
-pnpm eslint src/
-pnpm prettier --write src/
-pnpm textlint src/content/   # 日本語テキスト検証（jtf-style）
-```
+整形の適用は `pnpm prettier --write src/` で行う。
+
+### テスト
+
+`tests/dist.test.ts` は Node.js 標準の `node --test` で `dist/` を検査する。対象は、出力ページの一覧（draft の除外を含む）、RSS・サイトマップ・llms.txt、サイト内リンクと画像の参照先、同人誌の JSON-LD。軽量に保つため、テスト用の依存パッケージ、ブラウザ、外部への通信は使わない。
+
+`src/pages/` に固定ページを追加した場合は、テスト内の期待するページ一覧にも追加する。
+
+PR では `.github/workflows/test.yml` が build・test・lint・format:check・lint:text を実行する。`lint:text` は既存の本文に指摘が残っているため、失敗してもジョブは成功になる。
 
 ## アーキテクチャと構造
 
