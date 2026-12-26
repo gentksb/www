@@ -26,7 +26,7 @@ availability: "digital-only"
 - [らーめん武双家](https://twitter.com/iekeimusouya1)
 - [そらの星](https://twitter.com/soranohoshi2009)
 
-## 2017 冬王滝　現場レポート
+## 2017冬王滝　現場レポート
 
 ![image](./c93_sample03.jpg)
 
@@ -35,7 +35,7 @@ availability: "digital-only"
 
 <div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://amzn.to/3asRh2P" data-iframely-url="//cdn.iframe.ly/QWmk5sl?iframe=card-small"></a></div></div>
 
-## 既刊電子版　 DL カード
+## 既刊電子版　 DLカード
 
 ![image](./c93_dlcard01.png)
 

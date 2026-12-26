@@ -8,7 +8,7 @@ tags: ["Achivements"]
 # cover: ""
 ---
 
-[SPICE 様のライブレポート企画](https://spice.eplus.jp/articles/254798)に応募したところ、大賞を頂きました。
+[SPICE様のライブレポート企画](https://spice.eplus.jp/articles/254798)に応募したところ、大賞を頂きました。
 
 投稿したレポートの公開ページはこちらです
 

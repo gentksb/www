@@ -19,7 +19,7 @@ availability: "digital-only"
 噂のZwiftもセッティングからワークアウトをこなすまでじっくり解説。
 
 全32p、頒布価格500円\
-~~委託価格 750 円（税込）~~
+~~委託価格750円（税込）~~
 電子書籍版販売中です。
 
 <div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://amzn.to/3aq76Hw" data-iframely-url="//cdn.iframe.ly/2tFaj3f?iframe=card-small"></a></div></div>

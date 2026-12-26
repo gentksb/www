@@ -29,6 +29,4 @@ jobs:
       - run: pnpm test
       - run: pnpm lint
       - run: pnpm format:check
-      # 既存の本文に指摘が残っているため、結果の表示だけを行いジョブは失敗させない
       - run: pnpm lint:text
-        continue-on-error: true
