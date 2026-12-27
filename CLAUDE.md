@@ -28,6 +28,8 @@ pnpm cx:sync [file]      # AJOCC リザルトからレース結果を取得し s
 
 `pnpm deploy` は pnpm 組み込みコマンドのため、デプロイには上記のスクリプト名を使う。
 
+master 以外のブランチへの push は、Workers Builds が Worker Previews として `pnpm deploy:preview` でデプロイする。プレビュー URL は Cloudflare の GitHub App が PR にコメントする。
+
 Workers の設定は `cloudflare.config.ts`（`cf/config` の `defineConfig`）で管理する。Wrangler の設定ファイルは使わない。リダイレクトは `public/_redirects` で定義し、Workers Static Assets がそのまま解釈する。
 
 整形の適用は `pnpm prettier --write src/` で行う。
