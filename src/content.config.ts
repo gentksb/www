@@ -19,8 +19,6 @@ const portfolioCollection = defineCollection({
         .enum(["doujin", "writing", "achievement", "product"])
         .optional(),
       outlet: z.string().optional(),
-      externalUrl: z.string().optional(),
-      highlight: z.boolean().optional(),
       purchase: z.array(purchaseLink).optional(),
       price: z.number().optional(),
       pages: z.number().optional(),

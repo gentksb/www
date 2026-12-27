@@ -89,10 +89,33 @@ test("RSS・サイトマップ・llms.txt が公開中の記事と一致する",
 
   const llms = read("llms.txt")
   assert.match(llms, /^# /)
-  const problems = matches(llms, /\]\((.*?)\)/g).flatMap(
-    (ref) => problemOf(ref, ORIGIN) ?? []
+  const refs = matches(llms, /\]\((.*?)\)/g)
+  assert.deepEqual(
+    entryUrls.filter((url) => !refs.includes(url)),
+    []
   )
+  const problems = refs.flatMap((ref) => problemOf(ref, ORIGIN) ?? [])
   assert.deepEqual(problems, [])
+})
+
+test("リダイレクトが既存のページを隠さず、転送先が存在する", () => {
+  const rules = read("_redirects")
+    .split("\n")
+    .filter((line) => line.startsWith("/"))
+  assert.ok(rules.length > 0)
+  for (const rule of rules) {
+    const [from, to] = rule.trim().split(/\s+/)
+    // Workers Static Assets は静的ファイルより _redirects を優先する
+    assert.equal(resolve(from), undefined, `${from} は既存のページと重複`)
+    assert.equal(problemOf(to, ORIGIN), undefined, rule)
+  }
+})
+
+test("記事の本文が空ではない", () => {
+  for (const { id } of published) {
+    const [, body] = read(`${id}/index.html`).split(/<div class="prose[^>]*>/)
+    assert.match(body ?? "", /^\s*<(?!\/div>)/, id)
+  }
 })
 
 test("サイト内リンクと画像の参照先が存在する", () => {

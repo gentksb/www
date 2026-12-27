@@ -34,7 +34,7 @@ Workers の設定は `cloudflare.config.ts`（`cf/config` の `defineConfig`）�
 
 ### テスト
 
-`tests/dist.test.ts` は Node.js 標準の `node --test` で `dist/` を検査する。対象は、出力ページの一覧（draft の除外を含む）、RSS・サイトマップ・llms.txt、サイト内リンクと画像の参照先、同人誌の JSON-LD。軽量に保つため、テスト用の依存パッケージ、ブラウザ、外部への通信は使わない。
+`tests/dist.test.ts` は Node.js 標準の `node --test` で `dist/` を検査する。対象は、出力ページの一覧（draft の除外を含む）、RSS・サイトマップ・llms.txt、リダイレクト、記事の本文の有無、サイト内リンクと画像の参照先、同人誌の JSON-LD。軽量に保つため、テスト用の依存パッケージ、ブラウザ、外部への通信は使わない。
 
 `src/pages/` に固定ページを追加した場合は、テスト内の期待するページ一覧にも追加する。
 
@@ -104,7 +104,7 @@ src/content/portfolio/
 - `src/components/ui/` — 汎用UI（ThemeToggle）
 - `src/components/units/mdx/` — MDX の画像差し替え（mdxpicture）
 
-**`ThemeToggle.tsx` のみ React コンポーネント**（クライアントサイドのインタラクション）。その他は Astro コンポーネント。
+すべて Astro コンポーネントで、UI フレームワークは使わない。`ThemeToggle.astro` のスクリプトは、初回描画を遅らせないため `is:inline` で埋め込む。
 
 ### パスエイリアス
 

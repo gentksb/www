@@ -50,18 +50,18 @@ MDXは `import` や JSX コンポーネントを使いたい場合に選択し�
 title: "C106: ロードバイクお買い物論" # 必須: 記事タイトル
 date: 2025-08-14 # 必須: 公開日 (YYYY-MM-DD)
 draft: false # 必須: true にするとビルドから除外
-tags: ["comicmarket", "C106", "Doujin", "New"] # 必須: タグ配列
+tags: ["comicmarket", "C106", "Doujin"] # 必須: タグ配列
 cover: "./c106-cover.png" # 任意: カバー画像（相対パス）
 
 # ── カテゴリ ──────────────────────────────────────
 category:
   "doujin" # 任意: "doujin" | "writing" | "achievement" | "product"
-  # Publications セクションへの表示は category: "doujin" が必須
+  # トップページの同人誌一覧への表示は category: "doujin" が必須
 
 # ── 同人誌向けフィールド ───────────────────────────
 price: 1000 # 任意: 頒布価格（円）
 pages: 60 # 任意: ページ数
-availability: "available" # 任意: "available" | "soldout" | "upcoming"
+availability: "available" # 任意: "available" | "soldout" | "upcoming" | "digital-only"
 purchase: # 任意: 購入リンク（PurchaseBar で表示）
   - label: "Kindle"
     url: "https://amzn.to/xxxxx"
@@ -69,27 +69,26 @@ purchase: # 任意: 購入リンク（PurchaseBar で表示）
     url: "https://www.melonbooks.co.jp/..."
 
 # ── ライター活動向けフィールド ─────────────────────
-outlet: "東方我楽多叢誌" # 任意: 掲載媒体名（Writing セクションで使用予定）
-externalUrl: "https://..." # 任意: 外部記事へのリンク
-highlight: true # 任意: true で AWARD バッジを表示
+outlet: "東方我楽多叢誌" # 任意: 掲載媒体名（執筆の一覧と詳細ページに表示）
 ---
 ```
 
 #### `availability` の挙動
 
-| 値             | 表示                                                                            |
-| -------------- | ------------------------------------------------------------------------------- |
-| `available`    | `purchase` の内容に応じて "Kindle" / "委託中" などを表示                        |
-| `soldout`      | "頒布終了" と表示。購入ボタンは無効化                                           |
-| `upcoming`     | "準備中" と表示                                                                 |
-| `digital-only` | "電子版のみ" と表示。購入ボタンは有効のまま（物理版頒布終了・電子版は販売継続） |
-| 未設定         | ラベルなし                                                                      |
+詳細ページの購入欄は、`purchase` を設定した場合だけ表示されます。
+
+| 値             | トップページの一覧 | 詳細ページの購入欄                             |
+| -------------- | ------------------ | ---------------------------------------------- |
+| `available`    | "頒布中"           | 購入ボタン                                     |
+| `soldout`      | "頒布終了"         | 無効化した購入ボタンと "頒布終了"              |
+| `upcoming`     | "準備中"           | 購入ボタンの代わりに "準備中"                  |
+| `digital-only` | "電子版のみ"       | 購入ボタンと、電子版のみ販売していることの注記 |
+| 未設定         | ラベルなし         | 購入ボタン                                     |
 
 #### `tags` の凡例
 
 | タグ          | 用途                                                                |
 | ------------- | ------------------------------------------------------------------- |
-| `New`         | **重要**: トップページの Latest Activity に表示するエントリに付ける |
 | `Doujin`      | 同人誌エントリ                                                      |
 | `comicmarket` | コミックマーケット頒布作品                                          |
 | `Writing`     | ライター活動                                                        |
@@ -116,7 +115,7 @@ Astro の画像最適化が自動で適用されます。
 title: "C107: タイトル"
 date: 2026-08-01
 draft: false
-tags: ["comicmarket", "C107", "Doujin", "New"]
+tags: ["comicmarket", "C107", "Doujin"]
 cover: "./c107-cover.png"
 category: "doujin"
 price: 1000
