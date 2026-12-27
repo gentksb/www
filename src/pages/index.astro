@@ -10,6 +10,7 @@ import DoujinGrid from "@/components/home/DoujinGrid.astro"
 import AboutSection from "@/components/home/AboutSection.astro"
 import LinksSection from "@/components/home/LinksSection.astro"
 import { PROFILE, SKILLS } from "@/data/about"
+import { escapeJsonLd } from "@/utils/jsonLd"
 import { SOCIALS } from "@/data/socials"
 import { PRODUCTS } from "@/data/products"
 import {
@@ -92,7 +93,11 @@ const jsonLd = JSON.stringify({
 ---
 
 <Layout title="Gen's Portfolio / 幻想サイクル">
-  <script slot="head" type="application/ld+json" set:html={jsonLd} />
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={escapeJsonLd(jsonLd)}
+  />
   <Intro summaries={summaries} latest={latest} />
   <ActivityHeatmap activities={activities} years={years} />
 

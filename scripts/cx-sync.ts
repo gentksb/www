@@ -13,6 +13,7 @@ type Race = {
 
 const decode = (s: string) =>
   s
+    .replace(/<br\b[^>]*>/gi, " ")
     .replace(/<[^>]*>/g, "")
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
@@ -27,7 +28,7 @@ const cell = (row: string, name: string) =>
   row.match(new RegExp(`<td class="cell__${name}">([\\s\\S]*?)</td>`))?.[1]
 
 function parse(html: string): Race[] {
-  const rows = html.match(/<tr>[\s\S]*?<\/tr>/g) ?? []
+  const rows = html.match(/<tr\b[^>]*>[\s\S]*?<\/tr>/g) ?? []
   return rows.flatMap((row): Race[] => {
     const date = decode(cell(row, "date") ?? "")
     const race = cell(row, "race") ?? ""
