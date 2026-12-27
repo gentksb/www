@@ -10,6 +10,7 @@ import DoujinGrid from "@/components/home/DoujinGrid.astro"
 import AboutSection from "@/components/home/AboutSection.astro"
 import LinksSection from "@/components/home/LinksSection.astro"
 import { PROFILE, SKILLS } from "@/data/about"
+import { yearOf } from "@/utils/date"
 import { escapeJsonLd } from "@/utils/jsonLd"
 import { SOCIALS } from "@/data/socials"
 import { PRODUCTS } from "@/data/products"
@@ -31,10 +32,15 @@ const books = (
     ({ data }) => !data.draft && data.category === "doujin"
   )
 ).sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-const bookYears = new Set(books.map((b) => b.data.date.getFullYear()))
+const bookYears = new Set(books.map((b) => yearOf(b.data.date)))
 const doujinOthers = byKind("doujin").filter(
   (a) => !books.some((b) => `/${b.id}/` === a.url)
 )
+// 年表は同人誌とお知らせを合わせて数えるため、内訳を見出しに示す
+const doujinCount =
+  doujinOthers.length > 0
+    ? `${books.length}冊＋お知らせ${doujinOthers.length}件`
+    : `${books.length}冊`
 
 const undatedProducts = PRODUCTS.filter((p) => p.since === undefined)
 const yearSpan = (ys: number[]) => {
@@ -105,7 +111,7 @@ const jsonLd = JSON.stringify({
     switch (kind) {
       case "doujin":
         return (
-          <KindSection kind="doujin" count={`${books.length}冊`}>
+          <KindSection kind="doujin" count={doujinCount}>
             <DoujinGrid books={books} />
             {doujinOthers.length > 0 && (
               <>

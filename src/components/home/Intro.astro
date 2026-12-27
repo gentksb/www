@@ -1,9 +1,9 @@
 ---
 import { PROFILE } from "@/data/about"
+import { isoDate, yearMonth } from "@/utils/date"
 import {
   KINDS,
   KIND_ORDER,
-  formatDate,
   type Activity,
   type ActivityKind
 } from "@/data/activities"
@@ -51,9 +51,7 @@ const { summaries, latest } = Astro.props
       {latest.map((a) => (
         <li data-kind={a.kind}>
           {a.date && (
-            <time datetime={a.date.toISOString().slice(0, 10)}>
-              {formatDate(a.date)}
-            </time>
+            <time datetime={isoDate(a.date)}>{yearMonth(a.date)}</time>
           )}
           <span class="latest-kind">{KINDS[a.kind].label}</span>
           <a href={a.url}>{a.title}</a>

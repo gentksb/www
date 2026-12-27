@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from "astro:content"
 import { PRODUCTS } from "@/data/products"
 import RACES from "@/data/races.json"
+import { monthOf, yearOf } from "@/utils/date"
 
 export type ActivityKind = "doujin" | "writing" | "dev" | "race"
 
@@ -55,9 +56,7 @@ const isChampionship = (name: string) => name.includes("全日本")
 const SEASON_START_MONTH = 9
 
 export const seasonOf = (date: Date) =>
-  date.getMonth() + 1 >= SEASON_START_MONTH
-    ? date.getFullYear()
-    : date.getFullYear() - 1
+  monthOf(date) >= SEASON_START_MONTH ? yearOf(date) : yearOf(date) - 1
 
 export const seasonLabel = (season: number) =>
   `${season}-${String((season + 1) % 100).padStart(2, "0")}`
@@ -116,9 +115,7 @@ export async function getActivities(): Promise<Activity[]> {
       {
         kind,
         year:
-          kind === "race"
-            ? seasonOf(entry.data.date)
-            : entry.data.date.getFullYear(),
+          kind === "race" ? seasonOf(entry.data.date) : yearOf(entry.data.date),
         date: entry.data.date,
         title: entry.data.title,
         url: `/${entry.id}/`,
@@ -153,10 +150,7 @@ export async function getActivities(): Promise<Activity[]> {
   )
 }
 
-export function yearRange(
-  activities: Activity[],
-  until = new Date().getFullYear()
-) {
+export function yearRange(activities: Activity[], until = yearOf(new Date())) {
   const min = Math.min(...activities.map((a) => a.year))
   const max = Math.max(until, ...activities.map((a) => a.year))
   return Array.from({ length: max - min + 1 }, (_, i) => min + i)
@@ -164,8 +158,4 @@ export function yearRange(
 
 export function anchorId(kind: ActivityKind, year: number) {
   return `${kind}-${year}`
-}
-
-export function formatDate(date: Date) {
-  return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}`
 }

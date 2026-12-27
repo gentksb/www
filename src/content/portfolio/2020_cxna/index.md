@@ -3,7 +3,7 @@ title: "2020-21年シクロクロス全日本選手権　男子エリートに�
 date: 2020-12-01
 draft: false
 category: "achievement"
-tags: ["Achivements"]
+tags: ["Achievements"]
 # cover: ""
 ---
 
@@ -11,4 +11,4 @@ tags: ["Achivements"]
 
 男子エリート64位となりました。レースレポートは下記のリンクにて公開しています。
 
-<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://blog.gensobunya.net/post/2020/11/2020cxnatsjp/" data-iframely-url="//cdn.iframe.ly/CTTO4rX?iframe=card-small"></a></div></div>
+<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://blog.gensobunya.net/post/2020/11/2020cxnatsjp/" data-iframely-url="//cdn.iframe.ly/CTTO4rX?iframe=card-small">2020年CX全日本選手権男子エリートレースレポート</a></div></div>

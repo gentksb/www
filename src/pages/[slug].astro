@@ -6,6 +6,8 @@ import Mdxpicture from "@/components/units/mdx/mdxpicture.astro"
 import PurchaseBar from "@/components/detail/PurchaseBar.astro"
 import RelatedWorks from "@/components/detail/RelatedWorks.astro"
 import { KINDS, kindOf } from "@/data/activities"
+import { isoDate, slashDate } from "@/utils/date"
+import { describe } from "@/utils/description"
 import { escapeJsonLd } from "@/utils/jsonLd"
 
 export async function getStaticPaths() {
@@ -46,7 +48,7 @@ const jsonLd =
         url: new URL(`/${entry.id}/`, Astro.site).href,
         author: { "@type": "Person", name: "Gen", url: Astro.site?.href },
         publisher: { "@type": "Organization", name: "幻想サイクル" },
-        datePublished: data.date.toISOString().split("T")[0],
+        datePublished: isoDate(data.date),
         ...(shareImage
           ? { image: new URL(shareImage.src, Astro.site).href }
           : {}),
@@ -65,6 +67,7 @@ const jsonLd =
 
 <Layout
   title={`${data.title} - Gen's Portfolio`}
+  description={describe(entry.body)}
   og_image={shareImage?.src}
   og_image_alt={data.cover && `${data.title} の表紙`}
 >
@@ -107,9 +110,7 @@ const jsonLd =
       <div>
         <h1>{data.title}</h1>
         <p class="meta">
-          <time datetime={data.date.toISOString().slice(0, 10)}>
-            {data.date.toLocaleDateString("ja-JP")}
-          </time>
+          <time datetime={isoDate(data.date)}>{slashDate(data.date)}</time>
           {kind && <span>{KINDS[kind].heading}</span>}
           {data.outlet && <span>{data.outlet}</span>}
           {data.pages && <span>{data.pages}ページ</span>}

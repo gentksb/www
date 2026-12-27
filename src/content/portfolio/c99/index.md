@@ -65,7 +65,7 @@ purchase:
     <a
       href="https://www.amazon.co.jp/dp/B09NWBGVJD"
       data-iframely-url="//cdn.iframe.ly/tabMxQV?card=small"
-    ></a>
+    >Cyclocross Deep Dive（Kindle版）</a>
   </div>
 </div>
 
@@ -87,6 +87,6 @@ purchase:
     <a
       href="https://amzn.to/38qJYqq"
       data-iframely-url="//cdn.iframe.ly/JSNdCGn?iframe=card-small"
-    ></a>
+    >週末洗車部（Kindle版）</a>
   </div>
 </div>

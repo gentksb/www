@@ -18,4 +18,4 @@ cover: "./kindleunlimitedlogo.png"
 
 ユーザーの多いプラットフォームへ一本化することで、より便利になったかと思います。
 
-<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://amzn.to/2Ls8KPj" data-iframely-url="//cdn.iframe.ly/lOIHEng"></a></div></div
+<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://amzn.to/2Ls8KPj" data-iframely-url="//cdn.iframe.ly/lOIHEng">Kindle著者ページ</a></div></div
