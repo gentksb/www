@@ -61,15 +61,6 @@ purchase:
 なお、弊サークルの同人誌は全て[Kindle Unlimited](https://amzn.to/3GsXhaT)にて読み放題の対象となっています。複数冊購入の場合は非常にお得となっておりますのでご検討ください。
 
 <div class="iframely-embed">
-  <div class="iframely-responsive" style="height: 170px; padding-bottom: 0;">
-    <a
-      href="https://www.melonbooks.co.jp/detail/detail.php?product_id=1163552"
-      data-iframely-url="//cdn.iframe.ly/eijSAfP"
-    ></a>
-  </div>
-</div>
-
-<div class="iframely-embed">
   <div class="iframely-responsive" style="height: 140px; padding-bottom: 0;">
     <a
       href="https://www.amazon.co.jp/dp/B09NWBGVJD"
@@ -89,14 +80,7 @@ purchase:
 
 会場価格500円
 
-<div class="iframely-embed">
-  <div class="iframely-responsive" style="height: 170px; padding-bottom: 0;">
-    <a
-      href="https://www.melonbooks.co.jp/detail/detail.php?product_id=595340"
-      data-iframely-url="//cdn.iframe.ly/tzN1qTA"
-    ></a>
-  </div>
-</div>
+[メロンブックス](https://www.melonbooks.co.jp/detail/detail.php?product_id=595340)
 
 <div class="iframely-embed">
   <div class="iframely-responsive" style="height: 140px; padding-bottom: 0;">
