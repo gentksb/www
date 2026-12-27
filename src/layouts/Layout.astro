@@ -7,9 +7,15 @@ export interface Props {
   title: string
   description?: string
   og_image?: string
+  og_image_alt?: string
 }
 
-const { title, description, og_image } = Astro.props
+const {
+  title,
+  description,
+  og_image,
+  og_image_alt = "gen_sobunya icon"
+} = Astro.props
 const isTopPage = Astro.url.pathname === "/"
 const site = Astro.site ?? Astro.url.origin
 const canonical = new URL(Astro.url.pathname, site).href
@@ -47,7 +53,7 @@ const ogImage = new URL(og_image ?? "/images/logo.jpg", site).href
     <meta property="og:title" content={title} />
     <meta property="og:description" content={metaDesc} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content="gen_sobunya icon" />
+    <meta property="og:image:alt" content={og_image_alt} />
 
     <meta
       name="twitter:card"
@@ -62,11 +68,17 @@ const ogImage = new URL(og_image ?? "/images/logo.jpg", site).href
     <slot name="head" />
 
     <script is:inline>
-      const theme =
-        localStorage.getItem("theme") ??
-        (window.matchMedia("(prefers-color-scheme: light)").matches
+      let theme
+      try {
+        theme = localStorage.getItem("theme")
+      } catch {
+        // サイトデータの保存を拒否している場合は OS の設定に従う
+      }
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia("(prefers-color-scheme: light)").matches
           ? "light"
-          : "dark")
+          : "dark"
+      }
       document.documentElement.setAttribute("data-theme", theme)
     </script>
   </head>

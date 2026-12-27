@@ -1,6 +1,6 @@
 ---
 import { type CollectionEntry, getCollection, render } from "astro:content"
-import { Picture } from "astro:assets"
+import { Picture, getImage } from "astro:assets"
 import Layout from "@/layouts/Layout.astro"
 import Mdxpicture from "@/components/units/mdx/mdxpicture.astro"
 import PurchaseBar from "@/components/detail/PurchaseBar.astro"
@@ -20,6 +20,21 @@ const { Content } = await render(entry)
 const data: CollectionEntry<"portfolio">["data"] = entry.data
 const kind = kindOf(data)
 
+// SNS と検索エンジン向けの画像。元ファイルではなく、縮小した JPEG を使う
+const shareImage =
+  data.cover &&
+  (await getImage({
+    src: data.cover,
+    width: Math.min(1200, data.cover.width),
+    format: "jpg",
+    background: "#ffffff" // 透過 PNG の背景
+  }))
+
+// 埋め込みがある記事だけで外部スクリプトを読み込む
+const body = entry.body ?? ""
+const hasIframely = body.includes("data-iframely-url")
+const hasTweet = body.includes("twitter-tweet")
+
 // JSON-LD for doujinshi
 const jsonLd =
   data.category === "doujin"
@@ -31,8 +46,8 @@ const jsonLd =
         author: { "@type": "Person", name: "Gen", url: Astro.site?.href },
         publisher: { "@type": "Organization", name: "幻想サイクル" },
         datePublished: data.date.toISOString().split("T")[0],
-        ...(data.cover
-          ? { image: new URL(data.cover.src, Astro.site).href }
+        ...(shareImage
+          ? { image: new URL(shareImage.src, Astro.site).href }
           : {}),
         ...(data.price
           ? {
@@ -47,7 +62,11 @@ const jsonLd =
     : null
 ---
 
-<Layout title={`${data.title} - Gen's Portfolio`} og_image={data.cover?.src}>
+<Layout
+  title={`${data.title} - Gen's Portfolio`}
+  og_image={shareImage?.src}
+  og_image_alt={data.cover && `${data.title} の表紙`}
+>
   {jsonLd && (
     <script slot="head" type="application/ld+json" set:html={jsonLd} />
   )}
@@ -75,6 +94,8 @@ const jsonLd =
             alt={`${data.title} の表紙`}
             widths={[300, 600]}
             sizes="(max-width: 640px) 60vw, 260px"
+            loading="eager"
+            fetchpriority="high"
           />
         </div>
       )}
@@ -106,18 +127,22 @@ const jsonLd =
     <RelatedWorks currentId={entry.id} category={data.category} />
   </article>
 
-  <script
-    async
-    src="//cdn.iframe.ly/embed.js"
-    charset="utf-8"
-    is:inline
-  ></script>
-  <script
-    async
-    src="https://platform.twitter.com/widgets.js"
-    charset="utf-8"
-    is:inline
-  ></script>
+  {hasIframely && (
+    <script
+      async
+      src="https://cdn.iframe.ly/embed.js"
+      charset="utf-8"
+      is:inline
+    />
+  )}
+  {hasTweet && (
+    <script
+      async
+      src="https://platform.twitter.com/widgets.js"
+      charset="utf-8"
+      is:inline
+    />
+  )}
 </Layout>
 
 <style>

@@ -1,5 +1,5 @@
 ---
-import { ThemeToggle } from "@/components/ui/ThemeToggle"
+import ThemeToggle from "@/components/ui/ThemeToggle.astro"
 import { KINDS, KIND_ORDER } from "@/data/activities"
 
 const navItems = [
@@ -27,7 +27,7 @@ const navItems = [
         ))}
       </ul>
     </nav>
-    <ThemeToggle client:load />
+    <ThemeToggle />
   </div>
 </header>
 
