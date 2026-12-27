@@ -12,4 +12,4 @@ tags: ["Achievements"]
 
 オンライン活動がメインになるコロナ禍の中で、即売会の魅力を思い出す内容となっています。
 
-<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://touhougarakuta.com/201225" data-iframely-url="//cdn.iframe.ly/NicAC27?iframe=card-small">新たな出会いにつながるシングルCDの魅力</a></div></div>
+- [新たな出会いにつながるシングルCDの魅力](https://touhougarakuta.com/music-review/201225/)
