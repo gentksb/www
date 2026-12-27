@@ -6,6 +6,7 @@ import Mdxpicture from "@/components/units/mdx/mdxpicture.astro"
 import PurchaseBar from "@/components/detail/PurchaseBar.astro"
 import RelatedWorks from "@/components/detail/RelatedWorks.astro"
 import { KINDS, kindOf } from "@/data/activities"
+import { escapeJsonLd } from "@/utils/jsonLd"
 
 export async function getStaticPaths() {
   const entries = await getCollection("portfolio", ({ data }) => !data.draft)
@@ -68,7 +69,11 @@ const jsonLd =
   og_image_alt={data.cover && `${data.title} の表紙`}
 >
   {jsonLd && (
-    <script slot="head" type="application/ld+json" set:html={jsonLd} />
+    <script
+      slot="head"
+      type="application/ld+json"
+      set:html={escapeJsonLd(jsonLd)}
+    />
   )}
 
   <article class="entry">

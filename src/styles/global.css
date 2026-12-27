@@ -144,6 +144,14 @@ body {
   --tw-prose-pre-bg: var(--surface);
 }
 
+/* 本文と見出しの太さを、サイト全体で使う 400 / 600 / 900 にそろえる */
+.prose :is(h1, h2) {
+  font-weight: 900;
+}
+.prose :is(a, blockquote) {
+  font-weight: 400;
+}
+
 @media (max-width: 640px) {
   :root {
     --content-padding: 20px;

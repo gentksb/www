@@ -16,6 +16,7 @@ const {
   og_image,
   og_image_alt = "gen_sobunya icon"
 } = Astro.props
+const isNotFound = Astro.url.pathname.startsWith("/404")
 const isTopPage = Astro.url.pathname === "/"
 const site = Astro.site ?? Astro.url.origin
 const canonical = new URL(Astro.url.pathname, site).href
@@ -32,7 +33,7 @@ const ogImage = new URL(og_image ?? "/images/logo.jpg", site).href
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark light" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="canonical" href={canonical} />
+    {!isNotFound && <link rel="canonical" href={canonical} />}
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -43,13 +44,13 @@ const ogImage = new URL(og_image ?? "/images/logo.jpg", site).href
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;900&family=JetBrains+Mono:wght@500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&family=JetBrains+Mono:wght@500..600&display=swap"
     />
     <meta name="description" content={metaDesc} />
     <meta name="generator" content={Astro.generator} />
 
     <meta property="og:type" content={isTopPage ? "website" : "article"} />
-    <meta property="og:url" content={canonical} />
+    {!isNotFound && <meta property="og:url" content={canonical} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={metaDesc} />
     <meta property="og:image" content={ogImage} />
