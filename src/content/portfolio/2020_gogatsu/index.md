@@ -16,6 +16,5 @@ tags: ["Achievements"]
 
 <!-- textlint-enable jtf-style/4.1.1.句点(。) -->
 
-<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://touhougarakuta.com/gogatsu" data-iframely-url="//cdn.iframe.ly/fO10n8K?iframe=card-small">【全２回】馬主、投資家、同人作家―自身の馬に“東方ネーム”をつける人物「五月」とはいったい何者なのか？</a></div></div>
-
-<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://touhougarakuta.com/gogatsu-interview2" data-iframely-url="//cdn.iframe.ly/uEkbOAJ?iframe=card-small">馬主、投資家、同人作家――自身の馬に“東方ネーム”をつける人物「五月」とはいったい何者なのか？（後編）</a></div></div>
+- [【全２回】馬主、投資家、同人作家―自身の馬に“東方ネーム”をつける人物「五月」とはいったい何者なのか？](https://touhougarakuta.com/index_interview/gogatsu/)
+- [馬主、投資家、同人作家――自身の馬に“東方ネーム”をつける人物「五月」とはいったい何者なのか？（後編）](https://touhougarakuta.com/article/gogatsu-interview2/)

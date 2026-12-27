@@ -12,4 +12,4 @@ tags: ["Achievements"]
 
 投稿したレポートの公開ページは下記の通りです
 
-<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://touhougarakuta.com/eureka-vol2" data-iframely-url="//iframely.net/pot6xt5?card=small">「4年越しの『またやろう』」少年ヴィヴィッド×Kurage seek room×モジャン棒出演ライブ『ユレカ vol.2』現地レポート</a></div></div>
+- [「4年越しの『またやろう』」少年ヴィヴィッド×Kurage seek room×モジャン棒出演ライブ『ユレカ vol.2』現地レポート](https://touhougarakuta.com/article/eureka-vol2/)
