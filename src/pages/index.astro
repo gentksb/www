@@ -113,21 +113,23 @@ const jsonLd = JSON.stringify({
       case "dev":
         return (
           <KindSection kind="dev" count={`${summaries.dev.count}件`}>
-            <ul class="products">
-              {undatedProducts.map((p) => (
-                <li>
-                  {p.url ? (
-                    <a href={p.url} rel="noopener">
-                      {p.name}
-                    </a>
-                  ) : (
-                    <span>{p.name}</span>
-                  )}
-                  <span class="product-status">公開中</span>
-                  <p>{p.tagline}</p>
-                </li>
-              ))}
-            </ul>
+            {undatedProducts.length > 0 && (
+              <ul class="products">
+                {undatedProducts.map((p) => (
+                  <li>
+                    {p.url ? (
+                      <a href={p.url} rel="noopener">
+                        {p.name}
+                      </a>
+                    ) : (
+                      <span>{p.name}</span>
+                    )}
+                    <span class="product-status">公開中</span>
+                    <p>{p.tagline}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
             <ActivityList items={byKind("dev")} />
           </KindSection>
         )

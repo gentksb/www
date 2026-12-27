@@ -116,6 +116,8 @@ const totalOf = (kind: ActivityKind) =>
     color: var(--text-muted);
   }
   .scroll {
+    /* 表内の .sr-only（position: absolute）をスクロール領域に収める */
+    position: relative;
     margin-top: 24px;
     overflow-x: auto;
     padding-bottom: 4px;

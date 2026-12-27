@@ -59,12 +59,19 @@
   --kind: var(--kind-race);
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* レイヤーの外に置くと、.prose などの utilities より優先されてしまう */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    color: inherit;
+  }
 }
 
 ::selection {
@@ -90,10 +97,6 @@ body {
   color: var(--text-body);
   font-size: 1rem;
   min-height: 100vh;
-}
-
-a {
-  color: inherit;
 }
 
 :focus-visible {
