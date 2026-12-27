@@ -29,21 +29,16 @@
   "homepage": "https://github.com/gentksb/www#readme",
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
-    "@astrojs/react": "^7.1.10",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
     "cf": "^1.1.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
