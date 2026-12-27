@@ -2,8 +2,11 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --font-display: "Noto Sans JP", sans-serif;
-  --font-body: "Noto Sans JP", sans-serif;
+  /* 日本語フォントは通信量が大きいため、端末のフォントを使う */
+  --font-body:
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    "Noto Sans CJK JP", Meiryo, sans-serif;
+  --font-display: var(--font-body);
   --font-mono: "JetBrains Mono", "SF Mono", monospace;
 
   --bg: #0a0a0a;
@@ -142,14 +145,6 @@ body {
   --tw-prose-quote-borders: var(--border);
   --tw-prose-code: var(--text-primary);
   --tw-prose-pre-bg: var(--surface);
-}
-
-/* 本文と見出しの太さを、サイト全体で使う 400 / 600 / 900 にそろえる */
-.prose :is(h1, h2) {
-  font-weight: 900;
-}
-.prose :is(a, blockquote) {
-  font-weight: 400;
 }
 
 @media (max-width: 640px) {

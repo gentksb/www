@@ -121,8 +121,8 @@ CSS Custom Properties は `src/styles/global.css` に定義。ダーク（デフ
 区分色を変更する場合は、ヒートマップのセル（区分色を背景 22% / 42% / 100% で混色）と文字のコントラスト比を両テーマで 4.5:1 以上に保つこと。
 
 フォント:
-- 本文/見出し: Noto Sans JP（Google Fonts）
-- コード: JetBrains Mono
+- 本文/見出し: 端末のフォント（Hiragino Sans、Noto Sans JP、Meiryo など）。日本語の Web フォントは使わない
+- コード・英数字のラベル: JetBrains Mono（Google Fonts）
 
 ### MDX でのコンポーネント利用
 
