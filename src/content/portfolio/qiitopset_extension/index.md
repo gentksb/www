@@ -21,4 +21,4 @@ Qiitaのデザイン変更に伴って、qiita.comへアクセスした際にqii
 
 ## Code
 
-<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://github.com/gentksb/QiiTopSet" data-iframely-url="//cdn.iframe.ly/Dh7wnLr"></a></div></div>
+<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://github.com/gentksb/QiiTopSet" data-iframely-url="//cdn.iframe.ly/Dh7wnLr">gentksb/QiiTopSet</a></div></div>

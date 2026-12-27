@@ -3,7 +3,7 @@ title: "2019-20年シクロクロス全日本選手権　男子エリートに�
 date: 2019-12-20
 draft: false
 category: "achievement"
-tags: ["Achivements"]
+tags: ["Achievements"]
 # cover: ""
 ---
 
@@ -13,4 +13,4 @@ JCFランキング150位以内に入ることができたので、2018-19年度�
 
 [リザルト](https://data.cyclocross.jp/race/9178)
 
-<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://www.cyclocross.jp/" data-iframely-url="//cdn.iframe.ly/Rr1regD"></a></div></div>
+<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://www.cyclocross.jp/" data-iframely-url="//cdn.iframe.ly/Rr1regD">AJOCC 一般社団法人日本シクロクロス競技主催者協会</a></div></div>

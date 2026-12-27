@@ -4,7 +4,7 @@ date: 2020-05-20
 draft: false
 category: "writing"
 outlet: "東方我楽多叢誌"
-tags: ["Achivements"]
+tags: ["Achievements"]
 # cover: ""
 ---
 
@@ -12,4 +12,4 @@ tags: ["Achivements"]
 
 投稿したレポートの公開ページは[こちら](https://touhougarakuta.com/music-review/200521a)です
 
-<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://touhougarakuta.com/200521a" data-iframely-url="//cdn.iframe.ly/35c9k7o"></a></div></div>
+<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://touhougarakuta.com/200521a" data-iframely-url="//cdn.iframe.ly/35c9k7o">東方アレンジ音楽レビュー「霊知の太陽信仰」／岸田教団＆THE明星ロケッツ</a></div></div>

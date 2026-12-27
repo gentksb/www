@@ -1,5 +1,6 @@
 ---
 import { anchorId, type Activity } from "@/data/activities"
+import { isoDate } from "@/utils/date"
 
 type Props = {
   items: Activity[]
@@ -18,7 +19,7 @@ const rows = items.map((item) => {
   {rows.map(({ item, id }) => (
     <li id={id}>
       {item.date ? (
-        <time datetime={item.date.toISOString().slice(0, 10)}>{item.year}</time>
+        <time datetime={isoDate(item.date)}>{item.year}</time>
       ) : (
         <span class="year">{item.year}</span>
       )}

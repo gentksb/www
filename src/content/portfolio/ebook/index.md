@@ -17,7 +17,7 @@ cover: "./amazon-kindle.png"
 ロゴをみてご認識の通り、[Amazon kindle](https://amzn.to/2uyzRNW)及び ~~Bookwalker~~（停止中）での発売となります。お好みのプラットフォーム上でご購入ください。販路による価格差がありますが、印税率によるものとなっておりますので、ご了承ください。
 （追記）現在はKindle Unlimitedでの配信も行っております
 
-<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://amzn.to/2Ls8KPj" data-iframely-url="//cdn.iframe.ly/lOIHEng"></a></div></div
+<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://amzn.to/2Ls8KPj" data-iframely-url="//cdn.iframe.ly/lOIHEng">Kindle著者ページ</a></div></div
 
 また、電子書籍化の過程で文字情報が失われておりますので、検索等の文字情報を必要とする機能には対応しておりません。BoothのPDF版は文字情報が入っておりますので、そちらをご利用ください。
 

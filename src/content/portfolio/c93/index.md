@@ -33,7 +33,7 @@ availability: "digital-only"
 氷点下のスタート、過去最長の100kmコース、凍りつく機材…11月の王滝で何が起こっていたのか？完走率25%のアドベンチャーレースの記憶をたどる。\
 会場限定。全44ページ、頒布価格￥ 500
 
-<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://amzn.to/3asRh2P" data-iframely-url="//cdn.iframe.ly/QWmk5sl?iframe=card-small"></a></div></div>
+<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://amzn.to/3asRh2P" data-iframely-url="//cdn.iframe.ly/QWmk5sl?iframe=card-small">2017冬王滝 現場レポート（Kindle版）</a></div></div>
 
 ## 既刊電子版　 DLカード
 

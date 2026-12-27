@@ -1,5 +1,6 @@
 ---
 import { anchorId, seasonLabel, type Activity } from "@/data/activities"
+import { isoDate, monthDay } from "@/utils/date"
 
 type Props = {
   items: Activity[]
@@ -7,8 +8,6 @@ type Props = {
 const { items } = Astro.props
 
 const groups = Map.groupBy(items, (item) => item.year)
-const monthDay = (date: Date) =>
-  `${String(date.getMonth() + 1).padStart(2, "0")}/${String(date.getDate()).padStart(2, "0")}`
 ---
 
 <div class="race-years">
@@ -26,9 +25,7 @@ const monthDay = (date: Date) =>
         {races.map((race) => (
           <li data-championship={race.championship ? "" : undefined}>
             {race.date && (
-              <time datetime={race.date.toISOString().slice(0, 10)}>
-                {monthDay(race.date)}
-              </time>
+              <time datetime={isoDate(race.date)}>{monthDay(race.date)}</time>
             )}
             <a
               href={race.url}

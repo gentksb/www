@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro"
 import { KINDS, getActivities } from "@/data/activities"
+import { isoDate, slashDate } from "@/utils/date"
 
 const activities = await getActivities()
 ---
@@ -34,9 +35,7 @@ const activities = await getActivities()
             <tr data-kind={a.kind}>
               <td class="date">
                 {a.date ? (
-                  <time datetime={a.date.toISOString().slice(0, 10)}>
-                    {a.date.toLocaleDateString("ja-JP")}
-                  </time>
+                  <time datetime={isoDate(a.date)}>{slashDate(a.date)}</time>
                 ) : (
                   a.year
                 )}

@@ -20,7 +20,7 @@ purchase:
 頒布価格500円\
 電子書籍版販売中です。
 
-<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://amzn.to/2NJXuNU" data-iframely-url="//cdn.iframe.ly/KZ9irLe?iframe=card-small"></a></div></div>
+<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://amzn.to/2NJXuNU" data-iframely-url="//cdn.iframe.ly/KZ9irLe?iframe=card-small">ホビーレースのすゝめ（Kindle版）</a></div></div>
 
 ### サンプル
 

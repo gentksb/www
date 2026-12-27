@@ -22,7 +22,7 @@ availability: "digital-only"
 ~~委託価格750円（税込）~~
 電子書籍版販売中です。
 
-<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://amzn.to/3aq76Hw" data-iframely-url="//cdn.iframe.ly/2tFaj3f?iframe=card-small"></a></div></div>
+<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://amzn.to/3aq76Hw" data-iframely-url="//cdn.iframe.ly/2tFaj3f?iframe=card-small">銀輪練之概略（Kindle版）</a></div></div>
 
 ### 内容サンプル
 
@@ -42,4 +42,4 @@ Zwiftはいいぞ
 
 ※完売しました、電子書籍販売中
 
-<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://amzn.to/2NJXuNU" data-iframely-url="//cdn.iframe.ly/KZ9irLe?iframe=card-small"></a></div></div>
+<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://amzn.to/2NJXuNU" data-iframely-url="//cdn.iframe.ly/KZ9irLe?iframe=card-small">ホビーレースのすゝめ（Kindle版）</a></div></div>
